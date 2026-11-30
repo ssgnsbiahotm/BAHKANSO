@@ -77,6 +77,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const isAdmin = appUser?.role === 'administrateur' || appUser?.role === 'propriétaire';
 
   const requiresSite = !!appUser
+    && appUser.role !== 'administrateur'
     && !appUser.site_id
     && SITE_REQUIRED_ROLES.includes(appUser.role as UserRole);
 
