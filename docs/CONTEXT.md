@@ -146,3 +146,9 @@ npx vitest run src/
 npm run build
 npx surge dist/ bahkanso.surge.sh
 ```
+
+- **2026-11-30** — Mise en production `bahkanso.surge.sh` (PR #6 + PR #7)
+  - Correctifs inclus : RLS P0/P1 (PR #6) + Bypass Admin global (PR #7, corrige A-07).
+  - Base de données : Fonction `is_admin()` déployée sur Supabase, politiques RLS étendues aux admins.
+  - Configuration : Build clone propre `/tmp/bahkanso-prod`. `.env` injecté. `.env.local` exclu.
+  - Vérifications : Bundle `AuthContext-*.js` confirmé, Supabase connecté, rôle `administrateur` non restreint par `site_id`.
