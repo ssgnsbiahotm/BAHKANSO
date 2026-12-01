@@ -165,10 +165,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   return (
     <>
       {mobileOpen && (
-        <div className="fixed inset-0 z-30 bg-surface/80 lg:hidden" onClick={onCloseMobile} />
+        <div className="fixed inset-0 z-30 bg-[var(--bg-surface)] lg:hidden" onClick={onCloseMobile} />
       )}
       <aside className={`
-        fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-surface flex flex-col border-r border-default/10
+        fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-[var(--bg-surface)] flex flex-col border-r border-default/10
         transition-transform duration-300
         ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
