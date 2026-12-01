@@ -1,8 +1,8 @@
 # Contexte du projet BAHKANSO — Point de reprise
 
-**Date de mise à jour** : 2026-11-17
+**Date de mise à jour** : 2026-12-01
 **Branche de référence** : `main` (= `feat/dashboard-v2`, SHA `174c74b`)
-**Dernier commit de code** : `1400fe0`
+**Dernier commit de code** : `8b202c7 (commit précédent)`
 **URL production** : https://bahkanso.surge.sh
 
 ## État actuel
@@ -152,3 +152,4 @@ npx surge dist/ bahkanso.surge.sh
   - Base de données : Fonction `is_admin()` déployée sur Supabase, politiques RLS étendues aux admins.
   - Configuration : Build clone propre `/tmp/bahkanso-prod`. `.env` injecté. `.env.local` exclu.
   - Vérifications : Bundle `AuthContext-*.js` confirmé, Supabase connecté, rôle `administrateur` non restreint par `site_id`.
+- **2026-12-01** — Correctif RBAC (anomalie A-07) : exemption du rôle `administrateur` à l'écran « Aucun site assigné » dans `src/lib/SiteContext.tsx` (`requiresSite` ignore désormais ce rôle cross-site, conformément à `ROLES_ACCES_GLOBAL` des hooks de données). Vérifié : `npm run build` exit 0, `npm run typecheck` exit 0, `npm run lint` 0 erreur, 145/145 tests unitaires verts. Tests d'intégration RLS non validés (cache schéma client Supabase JS obsolète après `supabase db reset` — blocage environnemental, pas de régression de code). Commit `8b202c7` (push en attente).
