@@ -699,6 +699,42 @@
   color: var(--text-muted);
 }
 
+
+/* ==========================================================================
+   FORM INPUT — Définition cible pour la classe form-input
+   Aligné sur le style de FormInput (FormPrimitives) mais sans w-full
+   pour préserver les largeurs personnalisées (w-24, w-28, w-32).
+   ========================================================================== */
+.form-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-body-sm);
+  transition: all var(--duration-200) var(--ease-out);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:disabled,
+.form-input[readonly] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--bg-surface-hover);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
 /* ==========================================================================
    TABLE
    ========================================================================== */
