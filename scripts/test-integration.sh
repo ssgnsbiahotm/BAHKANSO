@@ -3,11 +3,11 @@
 # Usage : npm run test:integration [-- <fichier.mjs>]
 set -euo pipefail
 
-eval "$(supabase status -o env \
-  | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=' \
+eval "$(SUPABASE_TELEMETRY_DISABLED=1 supabase status -o env \
+  | grep -E '^(API_URL|ANON_KEY|SECRET_KEY)=' \
   | sed -e 's/^API_URL=/SUPABASE_URL=/' \
         -e 's/^ANON_KEY=/SUPABASE_ANON_KEY=/' \
-        -e 's/^SERVICE_ROLE_KEY=/SUPABASE_SERVICE_ROLE_KEY=/' \
+        -e 's/^SECRET_KEY=/SUPABASE_SERVICE_ROLE_KEY=/' \
   | sed 's/^/export /')"
 
 if [ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ] || [ -z "${SUPABASE_ANON_KEY:-}" ]; then
