@@ -397,6 +397,9 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
           return (
             <RotatingCard
               key={expense.id}
+              className="expense-card"
+              flipLabel={`Détail — ${expense.reference ?? expense.label}`}
+              backLabel="Retour"
               front={
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%', paddingBottom: '3rem' }}>
                   <div className="flex items-start justify-between gap-2">

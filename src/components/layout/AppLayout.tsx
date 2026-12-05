@@ -23,13 +23,17 @@ export function AppLayout() {
   const pageTitle = PAGE_TITLES[location.pathname] || '';
 
   return (
-    <div data-theme="app" className="flex min-h-screen bg-page">
-      <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-page">
-        <Header
-          onOpenMobile={() => setMobileOpen(true)}
-          pageTitle={pageTitle}
-        />
+    <div data-theme="app" className="app-container">
+      <aside className="sidebar">
+        <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
+      </aside>
+      <div className="main-content">
+        <header className="header">
+          <Header
+            onOpenMobile={() => setMobileOpen(true)}
+            pageTitle={pageTitle}
+          />
+        </header>
         <Breadcrumb />
         <main className="flex-1 overflow-y-auto">
           <Outlet />
