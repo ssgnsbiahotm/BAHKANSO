@@ -8,6 +8,11 @@ import { useToast } from '@/lib/Toast';
 import { logAudit } from '@/lib/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import {
+  FormField,
+  FormInput,
+  FormSelect,
+} from '@/components/ui/FormPrimitives';
+import {
   STATUS_CLASS_SUCCESS, STATUS_CLASS_DANGER,
 } from '@/lib/constants';
 
@@ -98,30 +103,25 @@ export function SettingsPage() {
               <div className="space-y-4">
                 <h3 className="font-semibold text-primary flex items-center gap-2"><Building2 size={18} /> Informations de l'exploitation</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-secondary mb-1">Nom de l'exploitation</label>
-                    <input type="text" value={farmForm.name} onChange={e => setFarmForm({...farmForm, name: e.target.value})} className="form-input" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-secondary mb-1">Localisation</label>
-                    <input type="text" value={farmForm.location} onChange={e => setFarmForm({...farmForm, location: e.target.value})} className="form-input" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-secondary mb-1">Téléphone</label>
-                    <input type="text" value={farmForm.phone} onChange={e => setFarmForm({...farmForm, phone: e.target.value})} className="form-input" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-secondary mb-1">Email</label>
-                    <input type="email" value={farmForm.email} onChange={e => setFarmForm({...farmForm, email: e.target.value})} className="form-input" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-secondary mb-1">Devise principale</label>
-                    <select value={farmForm.currency} onChange={e => setFarmForm({...farmForm, currency: e.target.value})} className="form-input">
+                  <FormField label="Nom de l'exploitation">
+                    <FormInput type="text" value={farmForm.name} onChange={e => setFarmForm({...farmForm, name: e.target.value})} />
+                  </FormField>
+                  <FormField label="Localisation">
+                    <FormInput type="text" value={farmForm.location} onChange={e => setFarmForm({...farmForm, location: e.target.value})} />
+                  </FormField>
+                  <FormField label="Téléphone">
+                    <FormInput type="text" value={farmForm.phone} onChange={e => setFarmForm({...farmForm, phone: e.target.value})} />
+                  </FormField>
+                  <FormField label="Email">
+                    <FormInput type="email" value={farmForm.email} onChange={e => setFarmForm({...farmForm, email: e.target.value})} />
+                  </FormField>
+                  <FormField label="Devise principale">
+                    <FormSelect value={farmForm.currency} onChange={e => setFarmForm({...farmForm, currency: e.target.value})}>
                       <option value="FCFA">FCFA (Franc CFA)</option>
                       <option value="EUR">EUR (Euro)</option>
                       <option value="USD">USD (Dollar)</option>
-                    </select>
-                  </div>
+                    </FormSelect>
+                  </FormField>
                 </div>
                 <button onClick={handleSaveFarm} disabled={saving} className="px-4 py-2 text-sm bg-success text-white rounded-lg hover:bg-success disabled:opacity-50">
                   {saving ? 'Enregistrement...' : 'Enregistrer'}
