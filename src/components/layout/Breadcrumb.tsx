@@ -65,7 +65,7 @@ export function Breadcrumb() {
   }
 
   return (
-    <nav className="px-4 py-2 text-xs text-primary/60 hidden sm:flex" aria-label="Fil d'Ariane">
+    <nav className="px-4 py-2 text-xs text-primary/60 hidden sm:flex bg-page" aria-label="Fil d'Ariane">
       <ol className="flex flex-wrap items-center gap-1 text-primary/60">
         {segments.map((segment, index) => {
           const isLast = index === segments.length - 1;

@@ -397,8 +397,6 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
           return (
             <RotatingCard
               key={expense.id}
-              flipLabel={`Détail — ${expense.reference ?? expense.label}`}
-              backLabel="Retour"
               front={
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%', paddingBottom: '3rem' }}>
                   <div className="flex items-start justify-between gap-2">
@@ -415,7 +413,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                       <span>{expense.category ?? '—'}</span>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-bold text-primary">{formatCurrency(expense.amount_paid ?? expense.amount)} {expense.currency}</p>
+                      <p className="text-lg font-bold text-primary whitespace-nowrap">{formatCurrency(expense.amount_paid ?? expense.amount)}</p>
                       <p className="text-xs text-muted">{formatDate(expense.date)}</p>
                     </div>
                   </div>
@@ -472,7 +470,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                     </div>
                     <div>
                       <p className="text-muted">Montant</p>
-                      <p className="font-medium">{formatCurrency(expense.amount_paid ?? expense.amount)} {expense.currency}</p>
+                      <p className="font-medium">{formatCurrency(expense.amount_paid ?? expense.amount)}</p>
                     </div>
                     <div>
                       <p className="text-muted">Catégorie</p>
@@ -514,24 +512,12 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                     >
                       <Trash2 size={14} /> Supprimer
                     </button>
-                    <button
-                      onClick={() => {}}
-                      className="px-3 py-1.5 text-sm text-secondary hover:bg-surface-hover rounded-lg"
-                    >
-                      Retour
-                    </button>
                   </div>
                 </div>
               }
             />
           );
         })}
-        <button
-          onClick={() => void handleNewExpense()}
-          className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium disabled:opacity-50"
-        >
-          <Plus size={16} /> Nouvelle dépense
-        </button>
       </div>
 
       {rows.length === 0 && (

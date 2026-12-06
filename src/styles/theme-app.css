@@ -114,6 +114,20 @@
 }
 
 /* ========== PAGE HEADER ========== */
+.module-toolbar {
+  background: var(--mdn-bg-night);
+}
+
+.module-toolbar .module-header {
+  margin-bottom: 0;
+  background: var(--mdn-bg-night);
+}
+
+.module-toolbar .module-tabs {
+  margin-bottom: 1.5rem;
+  background: var(--mdn-bg-night);
+}
+
 .module-header {
   display: flex;
   justify-content: space-between;
@@ -431,6 +445,26 @@
 }
 
 /* ========== TABS ========== */
+.module-toolbar .module-tabs {
+  position: sticky;
+  top: 120px;
+  z-index: 12;
+  background: var(--mdn-bg-night);
+  box-shadow: 0 0.25rem 0.75rem rgb(17 26 24 / 0.28);
+}
+
+@media (min-width: 768px) {
+  .module-toolbar .module-tabs {
+    top: 130px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .module-toolbar .module-tabs {
+    top: 118px;
+  }
+}
+
 .module-tabs {
   display: flex;
   gap: 0.5rem;

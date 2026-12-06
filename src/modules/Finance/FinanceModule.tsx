@@ -33,30 +33,32 @@ export const FinanceModule = () => {
   return (
     <RequireModule module="finance" action="read">
       <div className="module-page">
-        <header className="module-header">
-          <div className="module-header-left">
-            <h1 className="text-primary">Finance</h1>
-            <p className="module-subtitle">
-              Gestion des financements, dépenses, documents et trésorerie
-            </p>
-          </div>
-        </header>
+        <div className="module-toolbar">
+          <header className="module-header">
+            <div className="module-header-left">
+              <h1 className="text-primary">Finance</h1>
+              <p className="module-subtitle">
+                Gestion des financements, dépenses, documents et trésorerie
+              </p>
+            </div>
+          </header>
 
-        <div className="module-tabs" role="tablist" aria-label="Sections Finance">
-          {tabs.map(t => (
-            <button
-              key={t.key}
-              id={`finance-tab-${t.key}`}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.key}
-              tabIndex={tab === t.key ? 0 : -1}
-              className={`module-tab ${tab === t.key ? 'active' : ''}`}
-              onClick={() => setSearchParams({ tab: t.key })}
-            >
-              {t.label}
-            </button>
-          ))}
+          <div className="module-tabs" role="tablist" aria-label="Sections Finance">
+            {tabs.map(t => (
+              <button
+                key={t.key}
+                id={`finance-tab-${t.key}`}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.key}
+                tabIndex={tab === t.key ? 0 : -1}
+                className={`module-tab ${tab === t.key ? 'active' : ''}`}
+                onClick={() => setSearchParams({ tab: t.key })}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {tab === 'fundings' && <FundingsTab fundingsData={fundingsData} />}
