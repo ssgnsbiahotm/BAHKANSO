@@ -645,7 +645,6 @@
   padding-top: 80px;
   padding-left: 24px;
   padding-right: 24px;
-  overflow-y: auto;
 }
 
 .header {
@@ -655,8 +654,9 @@
   right: 0;
   height: 80px;
   z-index: 50;
-  background: rgba(20, 30, 25, 0.95);
+  background: #0d1b14;
   backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mdn-border-muted);
 }
 
 /* ========== EXPENSE CARDS ========== */
