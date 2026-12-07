@@ -61,11 +61,11 @@ const TransactionCardFront = ({ transaction, onEdit, onDelete, onView }: {
 }) => {
   const isIncome = transaction.direction === 'entrée';
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%', paddingBottom: '3rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%' }}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium truncate">{transaction.description || transaction.reference || 'Opération'}</p>
-          <p className="text-xs text-muted truncate">{transaction.reference ?? '—'}</p>
+          <p className="text-sm font-medium truncate overflow-hidden">{transaction.description || transaction.reference || 'Opération'}</p>
+          <p className="text-xs text-muted truncate overflow-hidden">{transaction.reference ?? '—'}</p>
         </div>
         <span className={`px-2 py-0.5 rounded text-xs font-medium ${DIRECTION_COLORS[transaction.direction]} flex-shrink-0`}>
           {isIncome ? <ArrowUp size={10} className="inline" /> : <ArrowDown size={10} className="inline" />}
@@ -74,22 +74,22 @@ const TransactionCardFront = ({ transaction, onEdit, onDelete, onView }: {
       </div>
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-slate-100">
         <span className="text-xs text-muted capitalize">{transaction.type}</span>
-        <div className="text-right">
-          <p className="text-lg font-bold" style={{ color: isIncome ? '#166534' : '#92400E' }}>
+        <div className="text-right min-w-0">
+          <p className={`text-lg font-bold truncate overflow-hidden ${isIncome ? 'text-green-700' : 'text-amber-700'}`}>
             {formatCurrency(transaction.amount)}
           </p>
-          <p className="text-xs text-muted">{formatDate(transaction.transaction_date)}</p>
+          <p className="text-xs text-muted truncate overflow-hidden">{formatDate(transaction.transaction_date)}</p>
         </div>
       </div>
-      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1 pointer-events-none">
+      <div className="mt-auto flex items-center justify-between gap-1 pt-2 border-t border-slate-100">
         <button
           onClick={onView}
-          className="pointer-events-auto text-xs text-muted hover:text-secondary flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-surface-hover rounded border border-default"
+          className="text-xs text-muted hover:text-secondary flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-surface-hover rounded border border-default"
           aria-label="Voir les détails"
         >
           <Eye size={12} /> Détail
         </button>
-        <div className="flex items-center gap-1 pointer-events-auto">
+        <div className="flex items-center gap-1">
           <button
             onClick={onEdit}
             className="text-xs text-muted hover:text-green-700 flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-green-50 rounded border border-default"
@@ -115,9 +115,9 @@ const TransactionCardBack = ({ transaction, onClose, onEdit, onDelete }: { trans
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%', paddingBottom: '3rem', overflow: 'auto' }}>
       <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="text-base font-semibold">{transaction.description || transaction.reference || 'Opération'}</h3>
-          <p className="text-xs text-muted">{transaction.reference ?? '—'}</p>
+        <div className="min-w-0">
+          <h3 className="text-base font-semibold truncate overflow-hidden">{transaction.description || transaction.reference || 'Opération'}</h3>
+          <p className="text-xs text-muted truncate overflow-hidden">{transaction.reference ?? '—'}</p>
         </div>
         <span className={`px-2 py-0.5 rounded text-xs font-medium ${DIRECTION_COLORS[transaction.direction]} flex-shrink-0`}>
           {isIncome ? <ArrowUp size={10} className="inline" /> : <ArrowDown size={10} className="inline" />}
@@ -129,9 +129,9 @@ const TransactionCardBack = ({ transaction, onClose, onEdit, onDelete }: { trans
           <p className="text-muted">Type</p>
           <p className="font-medium capitalize">{transaction.type}</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-muted">Montant</p>
-          <p className="font-bold" style={{ color: isIncome ? '#166534' : '#92400E' }}>{formatCurrency(transaction.amount)}</p>
+          <p className={`font-bold truncate overflow-hidden ${isIncome ? 'text-green-700' : 'text-amber-700'}`}>{formatCurrency(transaction.amount)}</p>
         </div>
         <div>
           <p className="text-muted">Devise</p>
@@ -334,11 +334,12 @@ export const TreasuryTab = ({ treasuryData }: TreasuryTabProps) => {
         <p className="text-xs text-muted mt-1 leading-relaxed">Virement entre comptes ou frais bancaires.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" style={{ minHeight: '200px' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 finance-card-grid">
         {rows.map((transaction) => (
           <RotatingCard
             key={transaction.id}
-            flipLabel={`Détail — ${transaction.description || transaction.reference || 'Opération'}`}
+            className="min-w-0 w-full"
+            flipLabel="Détail"
             backLabel="Retour"
             front={<TransactionCardFront transaction={transaction} onEdit={() => handleEdit(transaction)} onDelete={() => handleDelete(transaction)} onView={() => handleEdit(transaction)} />}
             back={<TransactionCardBack transaction={transaction} onClose={() => {}} onEdit={() => handleEdit(transaction)} onDelete={() => handleDelete(transaction)} />}

@@ -322,7 +322,7 @@ export function Projects() {
               borderRadius: 16,
               padding: 20,
               border: '1px solid var(--mdn-border, #e5e7eb)',
-              background: '#fff',
+              background: 'var(--mdn-bg-surface, #fff)',
             };
 
             return (

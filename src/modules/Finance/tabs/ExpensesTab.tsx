@@ -385,24 +385,27 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
         <button
           onClick={() => void handleNewExpense()}
           disabled={actionLoading || form.isSubmitting || !isAuthorized}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+          className="module-btn-primary disabled:opacity-50"
         >
           <Plus size={16} /> Nouvelle dépense
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" style={{ minHeight: '200px' }}>
+      <div className="finance-card-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
         {rows.map((expense) => {
           const status = expense.status || 'en_attente';
           return (
             <RotatingCard
               key={expense.id}
+              className="expense-card"
+              flipLabel="Détail"
+              backLabel="Retour"
               front={
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%', paddingBottom: '3rem' }}>
+                <div className="flex flex-col gap-3 h-full pb-12">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{expense.reference ?? '—'}</p>
-                      <p className="text-xs text-muted truncate">{expense.label ?? '—'}</p>
+                      <p className="text-sm font-medium overflow-hidden overflow-ellipsis whitespace-nowrap">{expense.reference ?? '—'}</p>
+                      <p className="text-xs text-muted overflow-hidden overflow-ellipsis whitespace-nowrap">{expense.label ?? '—'}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_COLORS[status]} flex-shrink-0`}>
                       {STATUS_LABELS[status] ?? status}
@@ -412,9 +415,9 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                     <div className="flex items-center gap-1 text-xs text-muted">
                       <span>{expense.category ?? '—'}</span>
                     </div>
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-primary whitespace-nowrap">{formatCurrency(expense.amount_paid ?? expense.amount)}</p>
-                      <p className="text-xs text-muted">{formatDate(expense.date)}</p>
+                    <div className="text-right min-w-0">
+                      <p className="text-lg font-bold text-primary overflow-hidden overflow-ellipsis whitespace-nowrap">{formatCurrency(expense.amount_paid ?? expense.amount)}</p>
+                      <p className="text-xs text-muted overflow-hidden overflow-ellipsis whitespace-nowrap">{formatDate(expense.date)}</p>
                     </div>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1 pointer-events-none">
@@ -445,7 +448,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                 </div>
               }
               back={
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%', paddingBottom: '3rem', overflow: 'auto' }}>
+                <div className="flex flex-col gap-4 h-full overflow-auto">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-base font-semibold">{expense.label ?? 'Dépense'}</h3>

@@ -28,7 +28,7 @@ export function Header({ onOpenMobile, pageTitle }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[var(--bg-surface)] border-b border-default/10 px-4 lg:px-6 py-3">
+    <header className="header border-b border-default/10 px-4 lg:px-6 py-3">
       <div className="flex items-center gap-3">
         <button onClick={onOpenMobile} className="lg:hidden p-2 hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-signal" aria-label="Ouvrir le menu">
           <Menu size={20} className="text-primary/70" />

@@ -327,6 +327,7 @@
 
 .module-page .rc-face--front {
   background: var(--mdn-bg-surface-raised);
+  transform: rotateY(0deg);
 }
 
 .module-page .rc-face--back {
@@ -335,10 +336,25 @@
   transform: rotateY(180deg);
 }
 
-.module-page .rc:not(.is-flipped) .rc-face--front { z-index: 2; }
-.module-page .rc:not(.is-flipped) .rc-face--back { z-index: 1; }
-.module-page .rc.is-flipped .rc-face--front { z-index: 1; }
-.module-page .rc.is-flipped .rc-face--back { z-index: 2; }
+.module-page .rc:not(.is-flipped) .rc-face--front {
+  z-index: 2;
+  visibility: visible;
+}
+.module-page .rc:not(.is-flipped) .rc-face--back {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.module-page .rc.is-flipped .rc-face--front {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.module-page .rc.is-flipped .rc-face--back {
+  z-index: 2;
+  visibility: visible;
+  pointer-events: auto;
+}
 
 .module-page .rc-flip-btn {
   position: absolute;
@@ -619,6 +635,61 @@
   margin: 0;
   font-size: 0.875rem;
   color: var(--mdn-text-muted);
+}
+
+/* ========== LAYOUT STRUCTURE (app-container / sidebar / main-content / header) ========== */
+.app-container {
+  display: flex;
+  height: 100vh;
+  background-color: #0d1b14;
+}
+
+.sidebar {
+  width: 260px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(20, 30, 25, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding-top: 80px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  height: 80px;
+  z-index: 50;
+  background: #0d1b14;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mdn-border-muted);
+}
+
+/* ========== EXPENSE CARDS ========== */
+.expense-card {
+  position: relative;
+}
+
+/* Grille de cartes Finance : hauteur uniforme pour éviter la grille irrégulière */
+.finance-card-grid {
+  display: grid;
+  gap: 1.5rem;
+  min-height: 260px;
+}
+
+.finance-card-grid > .rc-container,
+.finance-card-grid > button {
+  min-height: 260px;
 }
 
 /* ========== RESPONSIVE ========== */

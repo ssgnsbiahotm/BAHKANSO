@@ -9,10 +9,12 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test": "vitest run",
+    "test": "vitest run --exclude 'tests/integration/**'",
     "test:watch": "vitest",
     "deploy": "npm run build && npx surge dist/ bahkanso.surge.sh",
-    "test:integration": "bash scripts/test-integration.sh"
+    "test:integration": "bash scripts/test-integration.sh",
+    "test:unit": "vitest run --exclude 'tests/integration/**'",
+    "test:all": "npm run test:unit && npm run test:integration"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -62,5 +64,11 @@
   "allowScripts": {
     "esbuild@0.21.5": true,
     "bcrypt@6.0.0": true
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "glob": "^14.0.3",
+    "minimatch": "^11.0.8",
+    "terser": "^5.51.4"
   }
 }

@@ -23,16 +23,17 @@ export function AppLayout() {
   const pageTitle = PAGE_TITLES[location.pathname] || '';
 
   return (
-    <div data-theme="app" className="flex min-h-screen bg-page">
-      <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-page">
+    <div data-theme="app" className="app-container">
+      <aside className="sidebar">
+        <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
+      </aside>
+      <div className="main-content">
         <Header
           onOpenMobile={() => setMobileOpen(true)}
           pageTitle={pageTitle}
         />
         <Breadcrumb />
-        {/* Le padding-top laisse la place au header sticky : le contenu commence sous la barre, puis défile en dessous d'elle (z-50, fond opaque). */}
-        <main className="flex-1 overflow-y-auto pt-[72px]">
+        <main className="flex-1 overflow-y-auto">
           <Outlet />
         </main>
       </div>

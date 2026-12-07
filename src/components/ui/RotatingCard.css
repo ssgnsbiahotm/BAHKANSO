@@ -5,9 +5,12 @@
 .rc-container {
   perspective: 1200px;
   width: 100%;
-  min-height: 350px;
+  min-height: 300px;
   position: relative;
   cursor: pointer;
+  /* Contrainte de structure : empêche les enfants de grille/flex de s'étendre
+     au-delà de la cellule et force le tronquement du contenu long. */
+  min-width: 0;
 }
 
 .rc-container.rc--disabled {
@@ -36,10 +39,19 @@
 .rc-container.is-flipped .rc-face--front,
 .rc-container.flipped .rc-face--front {
   pointer-events: none;
+  visibility: hidden;
 }
 .rc-container.is-flipped .rc-face--back,
 .rc-container.flipped .rc-face--back {
   pointer-events: auto;
+  visibility: visible;
+}
+.rc-container:not(.is-flipped):not(.flipped) .rc-face--back {
+  visibility: hidden;
+  pointer-events: none;
+}
+.rc-container:not(.is-flipped):not(.flipped) .rc-face--front {
+  visibility: visible;
 }
 
 .rc-face {
@@ -51,22 +63,9 @@
   flex-direction: column;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-default);
-  /* PAS de position: absolute — grid fait le stacking */
-  /* PAS de overflow: hidden ici — le scroll est géré sur .rc-content */
-}
-
-/* Élimination du ghosting : seule la face active est rendue.
-   backface-visibility: hidden gère l'animation 3D,
-   visibility: hidden élimine tout rendu parasite de l'autre face. */
-.rc-container:not(.is-flipped) .rc-face--back,
-.rc-container.flipped .rc-face--front {
-  visibility: hidden;
-  pointer-events: none;
-}
-.rc-container.is-flipped .rc-face--back,
-.rc-container:not(.is-flipped) .rc-face--front {
-  visibility: visible;
-  pointer-events: auto;
+  /* Contrainte de structure : empêche le contenu de déborder de la carte */
+  overflow: hidden;
+  min-width: 0;
 }
 
 .rc-face--front {
@@ -81,9 +80,14 @@
   color: var(--text-primary);
 }
 
-/* Contenu : ne prend pas de hauteur fixe, s'adapte au contenu */
+/* Contenu : hauteur fixe, alignement des faces sur une grille cohérente.
+   display:flex + flex-direction:column + justify-content:space-between
+   force le titre en haut et les actions en bas, sans chevauchement. */
 .rc-content {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
   padding: 1.5rem;
   color: var(--text-primary);
   /* Scroll seulement si vraiment nécessaire (contenu très long) */

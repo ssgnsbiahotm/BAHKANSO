@@ -513,17 +513,17 @@ export const FundingsTab = ({ fundingsData }: FundingsTabProps) => {
         <button
           onClick={handleNewFunding}
           disabled={actionLoading || form.isSubmitting || !isAuthorized}
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+          className="module-btn-primary disabled:opacity-50"
         >
           <Plus size={16} /> Nouveau financement
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
+      <div className="finance-card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
         {rows.map((funding) => (
           <RotatingCard
             key={funding.id}
-            flipLabel={`Détail — ${funding.reference}`}
+            flipLabel="Détail"
             backLabel="Retour"
             front={<FundingCardFront funding={funding} onEdit={() => handleEdit(funding)} onDelete={() => handleDelete(funding)} onView={() => handleEdit(funding)} />}
             back={<FundingCardBack funding={funding} onClose={() => {}} onEdit={() => handleEdit(funding)} onDelete={() => handleDelete(funding)} />}
