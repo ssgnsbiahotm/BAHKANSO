@@ -319,14 +319,14 @@ export const DocumentsTab = ({ documentsData }: DocumentsTabProps) => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" style={{ minHeight: '200px' }}>
+      <div className="finance-card-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {rows.map((document) => {
           const status = document.status || 'ajouté';
           const FileIcon = getFileIcon(document.mime_type);
           return (
             <RotatingCard
               key={document.id}
-              flipLabel={`Détail — ${document.name}`}
+              flipLabel="Détail"
               backLabel="Retour"
               front={
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', height: '100%', paddingBottom: '3rem' }}>

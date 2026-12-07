@@ -385,20 +385,20 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
         <button
           onClick={() => void handleNewExpense()}
           disabled={actionLoading || form.isSubmitting || !isAuthorized}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+          className="module-btn-primary disabled:opacity-50"
         >
           <Plus size={16} /> Nouvelle dépense
         </button>
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+      <div className="finance-card-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
         {rows.map((expense) => {
           const status = expense.status || 'en_attente';
           return (
             <RotatingCard
               key={expense.id}
               className="expense-card"
-              flipLabel={`Détail — ${expense.reference ?? expense.label}`}
+              flipLabel="Détail"
               backLabel="Retour"
               front={
                 <div className="flex flex-col gap-3 h-full pb-12">

@@ -36,10 +36,19 @@
 .rc-container.is-flipped .rc-face--front,
 .rc-container.flipped .rc-face--front {
   pointer-events: none;
+  visibility: hidden;
 }
 .rc-container.is-flipped .rc-face--back,
 .rc-container.flipped .rc-face--back {
   pointer-events: auto;
+  visibility: visible;
+}
+.rc-container:not(.is-flipped):not(.flipped) .rc-face--back {
+  visibility: hidden;
+  pointer-events: none;
+}
+.rc-container:not(.is-flipped):not(.flipped) .rc-face--front {
+  visibility: visible;
 }
 
 .rc-face {

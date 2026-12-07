@@ -75,7 +75,7 @@ const TransactionCardFront = ({ transaction, onEdit, onDelete, onView }: {
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-slate-100">
         <span className="text-xs text-muted capitalize">{transaction.type}</span>
         <div className="text-right">
-          <p className="text-lg font-bold" style={{ color: isIncome ? '#166534' : '#92400E' }}>
+          <p className={`text-lg font-bold ${isIncome ? 'text-green-700' : 'text-amber-700'}`}>
             {formatCurrency(transaction.amount)}
           </p>
           <p className="text-xs text-muted">{formatDate(transaction.transaction_date)}</p>
@@ -131,7 +131,7 @@ const TransactionCardBack = ({ transaction, onClose, onEdit, onDelete }: { trans
         </div>
         <div>
           <p className="text-muted">Montant</p>
-          <p className="font-bold" style={{ color: isIncome ? '#166534' : '#92400E' }}>{formatCurrency(transaction.amount)}</p>
+          <p className={`font-bold ${isIncome ? 'text-green-700' : 'text-amber-700'}`}>{formatCurrency(transaction.amount)}</p>
         </div>
         <div>
           <p className="text-muted">Devise</p>
@@ -334,11 +334,11 @@ export const TreasuryTab = ({ treasuryData }: TreasuryTabProps) => {
         <p className="text-xs text-muted mt-1 leading-relaxed">Virement entre comptes ou frais bancaires.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" style={{ minHeight: '200px' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 finance-card-grid">
         {rows.map((transaction) => (
           <RotatingCard
             key={transaction.id}
-            flipLabel={`Détail — ${transaction.description || transaction.reference || 'Opération'}`}
+            flipLabel="Détail"
             backLabel="Retour"
             front={<TransactionCardFront transaction={transaction} onEdit={() => handleEdit(transaction)} onDelete={() => handleDelete(transaction)} onView={() => handleEdit(transaction)} />}
             back={<TransactionCardBack transaction={transaction} onClose={() => {}} onEdit={() => handleEdit(transaction)} onDelete={() => handleDelete(transaction)} />}

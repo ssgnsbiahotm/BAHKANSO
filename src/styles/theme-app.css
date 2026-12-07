@@ -327,6 +327,7 @@
 
 .module-page .rc-face--front {
   background: var(--mdn-bg-surface-raised);
+  transform: rotateY(0deg);
 }
 
 .module-page .rc-face--back {
@@ -335,10 +336,25 @@
   transform: rotateY(180deg);
 }
 
-.module-page .rc:not(.is-flipped) .rc-face--front { z-index: 2; }
-.module-page .rc:not(.is-flipped) .rc-face--back { z-index: 1; }
-.module-page .rc.is-flipped .rc-face--front { z-index: 1; }
-.module-page .rc.is-flipped .rc-face--back { z-index: 2; }
+.module-page .rc:not(.is-flipped) .rc-face--front {
+  z-index: 2;
+  visibility: visible;
+}
+.module-page .rc:not(.is-flipped) .rc-face--back {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.module-page .rc.is-flipped .rc-face--front {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.module-page .rc.is-flipped .rc-face--back {
+  z-index: 2;
+  visibility: visible;
+  pointer-events: auto;
+}
 
 .module-page .rc-flip-btn {
   position: absolute;
@@ -662,6 +678,23 @@
 /* ========== EXPENSE CARDS ========== */
 .expense-card {
   position: relative;
+}
+
+.expense-card.rc-container .rc-face--front,
+.expense-card.rc-container .rc-face--back {
+  visibility: initial !important;
+}
+
+/* Grille de cartes Finance : hauteur uniforme pour éviter la grille irrégulière */
+.finance-card-grid {
+  display: grid;
+  gap: 1.5rem;
+  min-height: 260px;
+}
+
+.finance-card-grid > .rc-container,
+.finance-card-grid > button {
+  min-height: 260px;
 }
 
 /* ========== RESPONSIVE ========== */
