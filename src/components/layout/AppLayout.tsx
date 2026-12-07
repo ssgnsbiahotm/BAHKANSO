@@ -31,7 +31,8 @@ export function AppLayout() {
           pageTitle={pageTitle}
         />
         <Breadcrumb />
-        <main className="flex-1 overflow-y-auto">
+        {/* Le padding-top laisse la place au header sticky : le contenu commence sous la barre, puis défile en dessous d'elle (z-50, fond opaque). */}
+        <main className="flex-1 overflow-y-auto pt-[72px]">
           <Outlet />
         </main>
       </div>
