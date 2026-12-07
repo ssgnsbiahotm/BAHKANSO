@@ -5,9 +5,12 @@
 .rc-container {
   perspective: 1200px;
   width: 100%;
-  min-height: 240px;
+  min-height: 300px;
   position: relative;
   cursor: pointer;
+  /* Contrainte de structure : empêche les enfants de grille/flex de s'étendre
+     au-delà de la cellule et force le tronquement du contenu long. */
+  min-width: 0;
 }
 
 .rc-container.rc--disabled {
@@ -59,8 +62,9 @@
   flex-direction: column;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-default);
-  /* PAS de position: absolute — grid fait le stacking */
-  /* PAS de overflow: hidden ici — le scroll est géré sur .rc-content */
+  /* Contrainte de structure : empêche le contenu de déborder de la carte */
+  overflow: hidden;
+  min-width: 0;
 }
 
 .rc-face--front {
@@ -75,9 +79,14 @@
   color: var(--text-primary);
 }
 
-/* Contenu : ne prend pas de hauteur fixe, s'adapte au contenu */
+/* Contenu : hauteur fixe, alignement des faces sur une grille cohérente.
+   display:flex + flex-direction:column + justify-content:space-between
+   force le titre en haut et les actions en bas, sans chevauchement. */
 .rc-content {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
   padding: 1.5rem;
   color: var(--text-primary);
   /* Scroll seulement si vraiment nécessaire (contenu très long) */

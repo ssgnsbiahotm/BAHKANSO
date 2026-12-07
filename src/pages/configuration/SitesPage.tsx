@@ -236,6 +236,7 @@ const handleConfirmDelete = async () => {
             key={s.id}
             flipLabel="Détails"
             backLabel="Retour"
+            className="min-w-0 w-full"
             front={
               <div className="bg-surface rounded-xl border border-default rounded-xl p-5 shadow-sm h-full flex flex-col justify-between">
                 <div className="flex items-start justify-between mb-3">
