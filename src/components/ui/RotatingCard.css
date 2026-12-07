@@ -69,13 +69,13 @@
 }
 
 .rc-face--front {
-  transform: rotateY(0deg);
+  transform: translateZ(0) rotateY(0deg);
   background-color: var(--bg-surface);
   color: var(--text-primary);
 }
 
 .rc-face--back {
-  transform: rotateY(180deg);
+  transform: translateZ(0) rotateY(180deg);
   background-color: var(--bg-surface-raised);
   color: var(--text-primary);
 }
