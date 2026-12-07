@@ -81,7 +81,7 @@ export function Modal({ open, onClose, title, children, size = 'md', footer }: M
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 backdrop-blur-sm" onClick={onClose} style={{ backgroundColor: 'var(--color-night)', opacity: 0.5 }} />
+      <div className="absolute inset-0 bg-[var(--color-slate)]" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"

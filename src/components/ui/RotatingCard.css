@@ -46,12 +46,27 @@
   grid-area: card;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-default);
   /* PAS de position: absolute — grid fait le stacking */
   /* PAS de overflow: hidden ici — le scroll est géré sur .rc-content */
+}
+
+/* Élimination du ghosting : seule la face active est rendue.
+   backface-visibility: hidden gère l'animation 3D,
+   visibility: hidden élimine tout rendu parasite de l'autre face. */
+.rc-container:not(.is-flipped) .rc-face--back,
+.rc-container.flipped .rc-face--front {
+  visibility: hidden;
+  pointer-events: none;
+}
+.rc-container.is-flipped .rc-face--back,
+.rc-container:not(.is-flipped) .rc-face--front {
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .rc-face--front {
