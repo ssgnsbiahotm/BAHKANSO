@@ -172,7 +172,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setSourceError({ ...nextSourceError });
 
     const results = await Promise.all([
-      safeRequest(supabase.from('farms').select('*').limit(1).maybeSingle()),
+      safeRequest(supabase.from('public_farm_info').select('*').limit(1).maybeSingle()),
       safeRequest(supabase.from('app_users').select('*').order('name')),
       safeRequest(supabase.from('funders').select('*').order('name')),
       safeRequest(supabase.from('customers').select('*').order('name')),
@@ -200,7 +200,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       safeRequest(supabase.from('alerts').select('*').order('created_at', { ascending: false })),
       safeRequest(supabase.from('notifications').select('*').order('created_at', { ascending: false })),
       safeRequest(supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100)),
-      safeRequest(supabase.from('site_content').select('*')),
+      safeRequest(supabase.from('public_site_content').select('*')),
       safeRequest(supabase.from('media').select('*').order('created_at', { ascending: false })),
     ]);
 
@@ -369,7 +369,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setSourceError((prev) => ({ ...prev, ...nextSourceError }));
 
     const sourceToQuery: Record<string, Promise<{ data: unknown; error: unknown }>> = {
-      farm: safeRequest(supabase.from('farms').select('*').limit(1).maybeSingle()),
+      farm: safeRequest(supabase.from('public_farm_info').select('*').limit(1).maybeSingle()),
       users: safeRequest(supabase.from('app_users').select('*').order('name')),
       funders: safeRequest(supabase.from('funders').select('*').order('name')),
       customers: safeRequest(supabase.from('customers').select('*').order('name')),
@@ -398,7 +398,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       alerts: safeRequest(supabase.from('alerts').select('*').order('created_at', { ascending: false })),
       notifications: safeRequest(supabase.from('notifications').select('*').order('created_at', { ascending: false })),
       auditLogs: safeRequest(supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100)),
-      siteContent: safeRequest(supabase.from('site_content').select('*')),
+      siteContent: safeRequest(supabase.from('public_site_content').select('*')),
       media: safeRequest(supabase.from('media').select('*').order('created_at', { ascending: false })),
     };
 

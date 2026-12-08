@@ -12,6 +12,7 @@
     "test": "vitest run --exclude 'tests/integration/**'",
     "test:watch": "vitest",
     "deploy": "npm run build && npx surge dist/ bahkanso.surge.sh",
+    "deploy:surge": "npm run build && npx surge dist/ bahkanso.surge.sh",
     "test:integration": "bash scripts/test-integration.sh",
     "test:unit": "vitest run --exclude 'tests/integration/**'",
     "test:all": "npm run test:unit && npm run test:integration"
