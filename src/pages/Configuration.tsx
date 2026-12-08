@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { ConfirmDeleteModal } from '@/components/ui/FormPrimitives/ConfirmDeleteModal';
 import { MediaPicker } from '@/components/landing/MediaPicker';
+import { resizeImage, LOGO_RESIZE, FAVICON_RESIZE, HERO_RESIZE } from '@/lib/image-resize';
 
 /* ============================================================================
    TYPES
@@ -584,7 +585,8 @@ export function Configuration() {
     try {
       const ext = file.name.split('.').pop() || 'png';
       const fileName = `logo/logo-${Date.now()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, file);
+      const resizedFile = await resizeImage(file, LOGO_RESIZE);
+      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, resizedFile);
       if (upErr) throw upErr;
 
       const { data: pub } = supabase.storage.from('app-assets').getPublicUrl(fileName);
@@ -658,7 +660,8 @@ export function Configuration() {
     try {
       const ext = file.name.split('.').pop() || 'png';
       const fileName = `favicon/favicon-${Date.now()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, file);
+      const resizedFile = await resizeImage(file, FAVICON_RESIZE);
+      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, resizedFile);
       if (upErr) throw upErr;
 
       const { data: pub } = supabase.storage.from('app-assets').getPublicUrl(fileName);
@@ -735,7 +738,8 @@ export function Configuration() {
     try {
       const ext = (file.name.split('.').pop() || 'png').replace(/[^a-zA-Z0-9]/g, '');
       const fileName = `hero/hero-${Date.now()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, file, { upsert: true });
+      const resizedFile = await resizeImage(file, HERO_RESIZE);
+      const { error: upErr } = await supabase.storage.from('app-assets').upload(fileName, resizedFile, { upsert: true });
       if (upErr) throw upErr;
 
       const { data: pub } = supabase.storage.from('app-assets').getPublicUrl(fileName);
