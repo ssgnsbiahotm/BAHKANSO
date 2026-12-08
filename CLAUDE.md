@@ -279,6 +279,7 @@ Sans demande explicite de la mission, ne pas : supprimer un module, une page ou 
 Pour préparer un commit : `git add` fichier par fichier ou `git add -p`, jamais en bloc.
 
 **Déploiement** : jamais par l'agent. Déployer uniquement depuis un build reproductible sur un clone propre du dépôt. Un déploiement depuis un répertoire contenant des fichiers non commités est un risque à signaler (la production peut alors différer du dépôt).
+- Avant tout déploiement (script `deploy` ou `deploy:surge`) : `npm run typecheck` (exit 0) puis `npm run build` (exit 0) doivent passer sur `main` depuis un clone propre, sans fichiers non commités.
 
 La demande de produire une interface fonctionnelle n'autorise implicitement aucune de ces actions.
 
