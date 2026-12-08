@@ -1,0 +1,3 @@
+-- Migration distante déjà appliquée sur la base de production BAHKANSO.
+-- Fichier recréé localement pour aligner l'historique des migrations.
+-- Aucun changement à appliquer (déjà présent sur la base distante).
