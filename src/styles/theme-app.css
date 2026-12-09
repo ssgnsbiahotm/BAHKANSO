@@ -655,9 +655,11 @@
   backdrop-filter: blur(10px);
 }
 
-.sidebar--inert {
-  pointer-events: none;
-  z-index: 0;
+@media (max-width: 1023px) {
+  .sidebar--inert {
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .main-content {
