@@ -149,8 +149,8 @@ describe('useDashboardStats', () => {
     const result = current(setup({
       arrays: {
         alerts: [
-          { id: 'critical', severity: 'CRITIQUE', status: 'ouvert' },
-          { id: 'warning', severity: 'AVERTISSEMENT', status: 'ouvert' },
+          { id: 'critical', severity: 'high', status: 'ouverte' },
+          { id: 'warning', severity: 'medium', status: 'ouverte' },
         ],
       },
     }));
