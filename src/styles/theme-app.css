@@ -655,6 +655,11 @@
   backdrop-filter: blur(10px);
 }
 
+.sidebar--inert {
+  pointer-events: none;
+  z-index: 0;
+}
+
 .main-content {
   flex: 1;
   margin-left: 260px;

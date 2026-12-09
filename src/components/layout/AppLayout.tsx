@@ -24,7 +24,7 @@ export function AppLayout() {
 
   return (
     <div data-theme="app" className="app-container">
-      <aside className="sidebar">
+      <aside className={`sidebar ${!mobileOpen ? 'sidebar--inert' : ''}`}>
         <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
       </aside>
       <div className="main-content">
