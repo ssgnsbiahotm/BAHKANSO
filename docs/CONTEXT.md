@@ -2,7 +2,7 @@
 
 **Date de mise à jour** : 2026-12-06
 **Branche de référence** : `main` (= `feat/dashboard-v2`, SHA `174c74b`)
-**Dernier commit de code** : `8b202c7 (commit précédent)`
+**Dernier commit de code** : `94e74cb (commit précédent)`
 **URL production** : https://bahkanso.surge.sh
 
 ## État actuel
@@ -178,3 +178,5 @@ npx surge dist/ bahkanso.surge.sh
 - **2026-12-07 — Mission uniformisation UI/UX Design System & Frontend (Finance)** : standardisation des cartes, badges, boutons et montants dans les onglets Finance. (1) `src/modules/Finance/tabs/TreasuryTab.tsx` restauré à HEAD propre puis 4 éditions : montant recto et verso `text-green-700`/`text-amber-700` (classes au lieu de styles hex en dur), `flipLabel` fixé à « Détail », grille `finance-card-grid` (suppression `style={{ minHeight: '200px' }}`). (2) `src/modules/Finance/tabs/ExpensesTab.tsx` et `src/modules/Finance/tabs/FundingsTab.tsx` : boutons CTA « Nouvelle dépense » / « Nouveau financement » passés de `bg-green-600 text-white` à `module-btn-primary`. Vérifications : typecheck exit 0, lint 0 erreur sur les fichiers modifiés, tests 165/165, build PASS, aucune valeur hex en dur sur les fichiers modifiés. Travail non commité.
 
 - **2026-12-07 — 4 chantiers structurels uniformisation Design System & Frontend (suite immédiate)** : correction de l'UI cassée visuellement (chevauchement, hauteur fixe, mode clair, cartes alignées). (1) `src/components/ui/RotatingCard.css` : `min-height: 300px` + `min-width: 0` sur `.rc-container`, `overflow: hidden` + `min-width: 0` sur `.rc-face`. (2) `src/modules/Finance/tabs/TreasuryTab.tsx` : `min-w-0 w-full` sur chaque `<RotatingCard>` (grille Finance). (3) `src/pages/Projects.tsx:325` et `:426` : `background: '#fff'` en dur remplacé par `background: 'var(--mdn-bg-surface, #fff)'`. (4) `src/pages/configuration/SitesPage.tsx:235` : `min-w-0 w-full` sur chaque `<RotatingCard>`. Vérifications : typecheck exit 0, lint 0 erreur sur les fichiers modifiés, tests 165/165, build PASS, aucune valeur hex en dur sur les fichiers modifiés (fallbacks `var(..., #fff)` uniquement). Commit `179bc64` (4 fichiers, 31 insertions, 20 suppressions).
+
+- **2026-12-09 — Merge feat/image-resize vers main** : bascule des blocs éditoriaux site vitrine vers `site_content` (pilotable depuis Configuration), migration `20261209000003_add_editorial_site_content.sql` (idempotent) + vue `public_site_content` / `public_farm_info`, suppression `src/config/landing-content.ts` ; alignement libellés statut alertes `useDashboardStats` (`'ouvert'`/`'CRITIQUE'` → `'ouverte'`/`'high'`). Fichiers : 11 modifiés/supprimés/créés. Vérifications : typecheck exit 0, build exit 0, lint 0 erreur / 23 warnings, tests 165/165. Arbre propre sur `main`. Prêt pour déploiement (accord utilisateur requis, non effectué par l'agent).
