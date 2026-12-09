@@ -30,7 +30,7 @@ import {
   Loader2, Plus, X, Search,
   Edit3, Shield, Bell, Palette,
   Building2, DollarSign, Mail,
-  Home, BarChart3, Users as UsersIcon, Image as ImageIcon,
+  Home, Sprout, BarChart3, Users as UsersIcon, Image as ImageIcon,
   Zap, Wand2, Target, Layers, Clock,
   FileText, ArrowUp, ArrowDown, Trash,
   Lock,
@@ -59,6 +59,9 @@ type ConfigSubsection =
   | 'featuresSection'
   | 'workflow'
   | 'roles'
+  | 'activites'
+  | 'piliers'
+  | 'etapes_suivi'
   | 'cta'
   | 'footer'
   | 'login';
@@ -288,6 +291,49 @@ const CONTENU_SECTIONS: ConfigSection[] = [
       { id: 'title', label: 'Titre', type: 'text' },
       { id: 'subtitle', label: 'Sous-titre', type: 'textarea', rows: 2 },
       { id: 'list', label: 'Liste des rôles', type: 'list', itemFields: [{ id: 'value', label: 'Rôle', type: 'text' }], itemTemplate: { value: 'Nouveau rôle' } },
+    ],
+  },
+  {
+    id: 'activites',
+    label: 'Activités (site vitrine)',
+    icon: <Sprout size={20} />,
+    domain: 'contenu',
+    isList: true,
+    itemTemplate: { id: '', title: '', desc: '', link: '', href: '', icon: 'Sprout', color: '#6B8E3A' },
+    fields: [
+      { id: 'id', label: 'Numéro', type: 'text' },
+      { id: 'title', label: 'Titre', type: 'text' },
+      { id: 'desc', label: 'Description', type: 'textarea' },
+      { id: 'link', label: 'Libellé du lien', type: 'text' },
+      { id: 'href', label: 'Lien (href)', type: 'text' },
+      { id: 'icon', label: 'Icône (emoji)', type: 'text' },
+      { id: 'color', label: 'Couleur d\'accent', type: 'color' },
+    ],
+  },
+  {
+    id: 'piliers',
+    label: 'Piliers (site vitrine)',
+    icon: <Shield size={20} />,
+    domain: 'contenu',
+    isList: true,
+    itemTemplate: { id: '', title: '', desc: '' },
+    fields: [
+      { id: 'id', label: 'Numéro', type: 'text' },
+      { id: 'title', label: 'Titre', type: 'text' },
+      { id: 'desc', label: 'Description', type: 'textarea' },
+    ],
+  },
+  {
+    id: 'etapes_suivi',
+    label: 'Étapes de suivi (site vitrine)',
+    icon: <Layout size={20} />,
+    domain: 'contenu',
+    isList: true,
+    itemTemplate: { id: '', title: '', desc: '' },
+    fields: [
+      { id: 'id', label: 'Numéro', type: 'text' },
+      { id: 'title', label: 'Titre', type: 'text' },
+      { id: 'desc', label: 'Description', type: 'textarea' },
     ],
   },
   {
