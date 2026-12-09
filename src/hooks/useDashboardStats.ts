@@ -135,9 +135,9 @@ export function useDashboardStats() {
     const overdueProjects = projects.filter(
       (p) => p.expected_end_date && new Date(p.expected_end_date) < now && p.status !== 'terminé'
     ).length;
-    const openAlerts = alerts.filter((a) => a.status === 'ouvert').length;
+    const openAlerts = alerts.filter((a) => a.status === 'ouverte').length;
     const openCriticalAlerts = alerts.filter(
-      (a) => a.severity === 'CRITIQUE' && a.status === 'ouvert'
+      (a) => a.severity === 'high' && a.status === 'ouverte'
     ).length;
 
     const latestTransactions = [...transactions]
