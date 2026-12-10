@@ -108,6 +108,7 @@ function InputField({
   showPassword,
   autoComplete,
   disabled,
+  'data-testid': dataTestId,
 }: {
   label: string;
   type?: string;
@@ -121,6 +122,7 @@ function InputField({
   showPassword?: boolean;
   autoComplete?: string;
   disabled?: boolean;
+  'data-testid'?: string;
 }) {
   return (
     <div className="space-y-1.5">
@@ -129,6 +131,7 @@ function InputField({
         <Icon size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
         <input
           id={label.toLowerCase().replace(/\s+/g, '-')}
+          data-testid={dataTestId}
           type={showPasswordToggle && showPassword ? 'text' : type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -169,16 +172,19 @@ function PrimaryButton({
   loading,
   className = '',
   type = 'submit',
+  'data-testid': dataTestId,
 }: {
   children: React.ReactNode;
   disabled?: boolean;
   loading?: boolean;
   className?: string;
   type?: 'submit' | 'button';
+  'data-testid'?: string;
 }) {
   return (
     <button
       type={type}
+      data-testid={dataTestId}
       disabled={disabled || loading}
       className={`w-full flex items-center justify-center gap-2 px-4 py-3 bg-accent-primary text-white rounded-xl font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 disabled:hover:translate-y-0 ${className}`}
     >
@@ -395,7 +401,7 @@ export function LoginPage() {
             />
             <div>
               <h1 className="font-bold text-xl text-white">{appName}</h1>
-              <p className="text-xs text-muted">{appTagline}</p>
+              <p className="text-xs text-white/90">{appTagline}</p>
             </div>
           </div>
 
@@ -404,7 +410,7 @@ export function LoginPage() {
             <h2 className="text-3xl lg:text-4xl font-bold leading-tight mb-4 animate-fade-in-up">
               {heroTitle}
             </h2>
-            <p className="text-muted text-lg leading-relaxed mb-8 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+            <p className="text-white/90 text-lg leading-relaxed mb-8 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
               {heroSubtitle}
             </p>
 
@@ -442,9 +448,9 @@ export function LoginPage() {
             imageUrl={logoUrl}
           />
           <h1 className="font-bold text-xl mt-2">{appName}</h1>
-          <p className="text-xs text-muted mt-1">{appTagline}</p>
+          <p className="text-white/90 text-xs mt-1">{appTagline}</p>
           <h2 className="text-xl font-bold mt-4">{heroTitle}</h2>
-          <p className="text-muted text-sm mt-2">{heroSubtitle}</p>
+          <p className="text-white/90 text-sm mt-2">{heroSubtitle}</p>
         </div>
       </div>
 
@@ -454,6 +460,7 @@ export function LoginPage() {
           {/* Back link */}
           <button
             onClick={() => navigate('/')}
+            aria-label="Retour au site"
             className="flex items-center gap-2 text-sm text-muted hover:text-accent-primary  mb-8 transition-colors focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded"
           >
             <ArrowLeft size={16} /> Retour au site
@@ -483,6 +490,7 @@ export function LoginPage() {
 
             {/* Email field */}
             <InputField
+              data-testid="input-email"
               label="Adresse email"
               type="email"
               value={formState.email}
@@ -496,6 +504,7 @@ export function LoginPage() {
             {/* Password field (not in forgot mode) */}
             {mode !== 'forgot' && (
               <InputField
+                data-testid="input-password"
                 label="Mot de passe"
                 type="password"
                 value={formState.password}
@@ -547,8 +556,12 @@ export function LoginPage() {
             {/* Login options */}
             {mode === 'login' && (
               <div className="flex items-center justify-between text-xs">
-                <label className="flex items-center gap-2 text-muted cursor-pointer">
-                  <input type="checkbox" className="rounded border-default text-accent-primary focus:ring-accent-primary/20" />
+                <label className="flex items-center gap-2 text-muted cursor-pointer" htmlFor="remember-me">
+                  <input
+                    id="remember-me"
+                    type="checkbox"
+                    className="rounded border-default text-accent-primary focus:ring-accent-primary/20"
+                  />
                   Se souvenir de moi
                 </label>
                 <button
@@ -570,7 +583,10 @@ export function LoginPage() {
             )}
 
             {/* Submit button */}
-            <PrimaryButton loading={formState.loading}>
+            <PrimaryButton
+              loading={formState.loading}
+              data-testid="btn-submit"
+            >
               {mode === 'login' ? 'Se connecter' : mode === 'signup' ? 'Créer mon compte' : 'Envoyer le lien'} <ArrowRight size={18} />
             </PrimaryButton>
           </form>
