@@ -176,7 +176,7 @@ export function Media() {
         title="Médias"
         subtitle="Gestion des images, icônes et logos pour le site vitrine et l'application"
         actions={
-          <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2 bg-success text-white rounded-lg hover:bg-success text-sm font-medium">
+          <button data-testid="btn-new-media" onClick={openCreate} className="flex items-center gap-2 px-4 py-2 bg-success text-white rounded-lg hover:bg-success text-sm font-medium">
             <Plus size={18} /> Nouveau média
           </button>
         }
@@ -243,7 +243,7 @@ export function Media() {
             <div key={m.id} className="relative w-full h-[200px] bg-surface rounded-xl border border-default overflow-hidden hover:shadow-md transition-shadow group cursor-pointer" onClick={() => setDetailMedia(m)}>
               <div className="absolute inset-0">
                 {m.url ? (
-                  <img src={m.url} alt={m.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src={m.url} alt={m.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-muted">
                     <ImageIcon size={40} />
@@ -273,8 +273,8 @@ export function Media() {
         footer={
           detailMedia ? (
             <>
-              <button onClick={() => setEditMedia(detailMedia)} className="px-4 py-2 text-sm bg-success text-white rounded-lg hover:bg-success">Modifier</button>
-              <button onClick={() => setConfirmDelete(detailMedia)} className="px-4 py-2 text-sm text-danger border border-default rounded-lg hover:bg-danger-soft">Supprimer</button>
+              <button data-testid="btn-edit-media" onClick={() => setEditMedia(detailMedia)} className="px-4 py-2 text-sm bg-success text-white rounded-lg hover:bg-success" aria-label="Modifier le média">Modifier</button>
+              <button data-testid="btn-delete-media" onClick={() => setConfirmDelete(detailMedia)} className="px-4 py-2 text-sm text-danger border border-default rounded-lg hover:bg-danger-soft" aria-label="Supprimer le média">Supprimer</button>
             </>
           ) : undefined
         }
@@ -283,7 +283,7 @@ export function Media() {
           <div className="space-y-5">
             {detailMedia.url && (
               <div className="rounded-xl overflow-hidden h-60">
-                <img src={detailMedia.url} alt={detailMedia.name} className="w-full h-full object-cover" />
+                <img src={detailMedia.url} alt={detailMedia.name} loading="lazy" className="w-full h-full object-cover" />
               </div>
             )}
             {detailMedia.description && (
@@ -322,8 +322,8 @@ export function Media() {
         size="lg"
         footer={
           <>
-            <button onClick={() => setModalOpen(false)} className="px-4 py-2 text-sm text-secondary hover:bg-surface-hover rounded-lg">Annuler</button>
-            <button onClick={handleSubmit} disabled={saving || uploading} className="px-4 py-2 text-sm bg-success text-white rounded-lg hover:bg-success disabled:opacity-50">
+            <button data-testid="btn-cancel-media" onClick={() => setModalOpen(false)} className="px-4 py-2 text-sm text-secondary hover:bg-surface-hover rounded-lg">Annuler</button>
+            <button data-testid="btn-save-media" onClick={handleSubmit} disabled={saving || uploading} className="px-4 py-2 text-sm bg-success text-white rounded-lg hover:bg-success disabled:opacity-50">
               {saving ? 'Enregistrement...' : editMedia ? 'Modifier' : 'Créer'}
             </button>
           </>
@@ -341,7 +341,7 @@ export function Media() {
             <div className="flex items-center gap-4">
               <div className="w-28 h-28 rounded-xl border-2 border-dashed border-default overflow-hidden flex items-center justify-center bg-surface-hover flex-shrink-0">
                 {imageUrl ? (
-                  <img src={imageUrl} alt="Aperçu" className="w-full h-full object-cover" />
+                  <img src={imageUrl} alt="Aperçu" loading="lazy" className="w-full h-full object-cover" />
                 ) : (
                   <ImageIcon size={28} className="text-muted" />
                 )}
@@ -355,6 +355,7 @@ export function Media() {
                   onChange={e => { const f = e.target.files?.[0]; if (f) handleUploadImage(f); e.target.value = ''; }}
                 />
                 <button
+                  data-testid="btn-choose-image"
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploading}

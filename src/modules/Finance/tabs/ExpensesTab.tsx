@@ -383,6 +383,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
 
       <div className="flex justify-end">
         <button
+          data-testid="btn-new-expense"
           onClick={() => void handleNewExpense()}
           disabled={actionLoading || form.isSubmitting || !isAuthorized}
           className="module-btn-primary disabled:opacity-50"
@@ -422,6 +423,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-1 pointer-events-none">
                     <button
+                      data-testid={`btn-view-expense-${expense.id}`}
                       onClick={() => handleEdit(expense)}
                       className="pointer-events-auto text-xs text-muted hover:text-secondary flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-surface-hover rounded border border-default"
                       aria-label="Voir les détails"
@@ -430,6 +432,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                     </button>
                     <div className="flex items-center gap-1 pointer-events-auto">
                       <button
+                        data-testid={`btn-edit-expense-${expense.id}`}
                         onClick={() => handleEdit(expense)}
                         className="text-xs text-muted hover:text-green-700 flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-green-50 rounded border border-default"
                         aria-label="Modifier"
@@ -437,6 +440,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                         <Edit2 size={12} />
                       </button>
                       <button
+                        data-testid={`btn-delete-expense-${expense.id}`}
                         onClick={() => handleDelete(expense)}
                         className="text-xs text-muted hover:text-red-700 flex items-center gap-1 px-2 py-1 bg-surface/90 hover:bg-red-50 rounded border border-default"
                         aria-label="Supprimer"
@@ -504,14 +508,18 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
                   )}
                   <div className="mt-auto flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button
+                      data-testid={`btn-edit-expense-back-${expense.id}`}
                       onClick={() => handleEdit(expense)}
                       className="px-3 py-1.5 text-sm text-green-600 hover:bg-green-50 rounded-lg flex items-center gap-1"
+                      aria-label="Modifier"
                     >
                       <Edit2 size={14} /> Modifier
                     </button>
                     <button
+                      data-testid={`btn-delete-expense-back-${expense.id}`}
                       onClick={() => handleDelete(expense)}
                       className="px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 rounded-lg flex items-center gap-1"
+                      aria-label="Supprimer"
                     >
                       <Trash2 size={14} /> Supprimer
                     </button>
@@ -677,6 +685,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
 
           <div className="flex justify-end gap-2 pt-2">
             <button
+              data-testid="btn-cancel-expense"
               type="button"
               onClick={() => { setModalOpen(false); setEditingExpense(null); }}
               className="px-4 py-2 text-sm text-secondary hover:bg-surface-hover rounded-lg"
@@ -684,6 +693,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
               Annuler
             </button>
             <button
+              data-testid="btn-save-expense"
               type="submit"
               disabled={!form.isValid || form.isSubmitting}
               className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
@@ -707,12 +717,14 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
           </p>
           <div className="flex justify-end gap-2">
             <button
+              data-testid="btn-cancel-delete-expense"
               onClick={() => setDeletingExpense(null)}
               className="px-4 py-2 text-sm text-secondary hover:bg-surface-hover rounded-lg"
             >
               Annuler
             </button>
             <button
+              data-testid="btn-confirm-delete-expense"
               onClick={confirmDelete}
               disabled={actionLoading || !isAuthorized}
               className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
