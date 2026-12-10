@@ -473,6 +473,7 @@ export function LoginPage() {
           </div>
 
           {/* Form */}
+          <main role="main">
           <form onSubmit={handleSubmit} className="space-y-5 animate-fade-in-up" style={{ animationDelay: '100ms' }} noValidate>
             {/* Name field (signup only) */}
             {mode === 'signup' && (
@@ -560,14 +561,14 @@ export function LoginPage() {
                   <input
                     id="remember-me"
                     type="checkbox"
-                    className="rounded border-default text-accent-primary focus:ring-accent-primary/20"
+                    className="rounded border-default text-accent-primary focus:ring-accent-primary/20 min-h-[44px] min-w-[44px]"
                   />
                   Se souvenir de moi
                 </label>
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
-                  className="text-accent-primary text-muted hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded"
+                  className="text-accent-primary text-muted hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded p-2 min-h-[44px] min-w-[44px]"
                 >
                   Mot de passe oublié ?
                 </button>
@@ -590,6 +591,7 @@ export function LoginPage() {
               {mode === 'login' ? 'Se connecter' : mode === 'signup' ? 'Créer mon compte' : 'Envoyer le lien'} <ArrowRight size={18} />
             </PrimaryButton>
           </form>
+          </main>
 
           {/* Mode switcher */}
           <div className="mt-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
