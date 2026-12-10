@@ -14,5 +14,9 @@
 */
 
 INSERT INTO storage.buckets (id, name, public)
-SELECT gen_random_uuid(), 'app-assets', true
-WHERE NOT EXISTS (SELECT 1 FROM storage.buckets WHERE name = 'app-assets');
+VALUES ('app-assets', 'app-assets', true)
+ON CONFLICT (id) DO NOTHING;
+
+SELECT id, name, public
+FROM storage.buckets
+WHERE name = 'app-assets';
