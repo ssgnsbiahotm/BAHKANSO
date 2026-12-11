@@ -143,6 +143,7 @@
 3. Plugin `security-guidance` cassé depuis 2026-11-26 (modèle deepseek EOL, HTTP 410). Revues auto aveugles.
 4. Contrainte DB `site_id` (refonte trigger pending)
 5. Tests UI Finance > Dépenses + caractérisation cohérence comptable UI/RLS
+6. **Piège build production** : Vite donne la priorité à `.env.local` sur `.env` lors du `npm run build`. Un `.env.local` obsolète (sans `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`) écrase `.env` et fait échouer le build avec `supabaseUrl is required`. Vérifier/renommer `.env.local` avant tout rebuild et déploiement production.
 
 **Prochaine étape** : push branche `fix/security-rls-p0-p1` → PR vers `main` → validation → déploiement prod.
 
