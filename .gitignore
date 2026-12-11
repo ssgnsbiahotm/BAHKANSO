@@ -21,6 +21,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.local
 .aider*
 
 # Backups locaux
@@ -146,3 +147,9 @@ coverage/
 *.txt
 .vitest/
 .freebuff/
+
+# Preuves de tests de performance (captures avant/après, rapports Lighthouse)
+lh-*.html
+backup_*.sql
+backups/
+shots/
