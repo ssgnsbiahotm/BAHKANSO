@@ -126,7 +126,7 @@ function InputField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={label.toLowerCase().replace(/\s+/g, '-')} className="block text-xs font-medium text-secondary">{label}</label>
+      <label htmlFor={label.toLowerCase().replace(/\s+/g, '-')} className="block text-xs font-medium text-primary">{label}</label>
       <div className="relative">
         <Icon size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
         <input
@@ -150,7 +150,7 @@ function InputField({
           <button
             type="button"
             onClick={onTogglePassword}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-secondary transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-primary hover:text-primary transition-colors"
             aria-label={showPassword ? 'Masquer' : 'Afficher'}
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -213,8 +213,8 @@ function ModeLink({
   onClick: () => void;
 }) {
   return (
-    <p className="text-sm text-muted text-center">
-      {text} <button type="button" onClick={onClick} className="text-accent-primary text-muted font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded">{linkText}</button>
+    <p className="text-sm text-primary text-center">
+      {text} <button type="button" onClick={onClick} className="text-primary font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded">{linkText}</button>
     </p>
   );
 }
@@ -374,9 +374,9 @@ export function LoginPage() {
   const currentMode = modeLabels[mode];
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-page" lang="fr">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-page" data-theme="app" lang="fr">
       {/* Marketing Side */}
-      <div className="lg:w-1/2 relative bg-gradient-to-br from-accent-primary via-accent-primary-hover to-bg-page text-white p-8 lg:p-12 flex flex-col justify-between overflow-hidden hidden lg:flex">
+      <aside aria-label="Présentation de Bahkanso" className="lg:w-1/2 relative bg-gradient-to-br from-accent-primary via-accent-primary-hover to-bg-page text-white p-8 lg:p-12 flex flex-col justify-between overflow-hidden hidden lg:flex">
         {/* Ambient pattern */}
         <div className="absolute inset-0 opacity-5" aria-hidden="true">
           <svg viewBox="0 0 60 60" className="w-full h-full" preserveAspectRatio="none">
@@ -425,10 +425,10 @@ export function LoginPage() {
             <QuoteSection quote={heroQuote} author={heroQuoteAuthor} />
           </div>
         </div>
-      </div>
+      </aside>
 
       {/* Mobile marketing banner */}
-      <div className="lg:hidden bg-gradient-to-br from-accent-primary via-accent-primary-hover to-bg-page text-white p-6 relative overflow-hidden">
+      <aside aria-label="Présentation de Bahkanso (mobile)" className="lg:hidden bg-gradient-to-br from-accent-primary via-accent-primary-hover to-bg-page text-white p-6 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" aria-hidden="true">
           <svg viewBox="0 0 60 60" className="w-full h-full" preserveAspectRatio="none">
             <defs>
@@ -452,16 +452,17 @@ export function LoginPage() {
           <h2 className="text-xl font-bold mt-4">{heroTitle}</h2>
           <p className="text-white/90 text-sm mt-2">{heroSubtitle}</p>
         </div>
-      </div>
+      </aside>
 
       {/* Form Side */}
       <div className="lg:w-1/2 flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
+          <main role="main">
           {/* Back link */}
           <button
             onClick={() => navigate('/')}
             aria-label="Retour au site"
-            className="flex items-center gap-2 text-sm text-muted hover:text-accent-primary  mb-8 transition-colors focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded"
+            className="flex items-center gap-2 text-sm text-primary hover:text-accent-primary  mb-8 transition-colors focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded"
           >
             <ArrowLeft size={16} /> Retour au site
           </button>
@@ -469,11 +470,10 @@ export function LoginPage() {
           {/* Form header */}
           <div className="text-center mb-8 animate-fade-in-up">
             <h2 className="text-2xl font-bold text-primary  mb-2">{currentMode.title}</h2>
-            <p className="text-sm text-muted">{currentMode.desc}</p>
+            <p className="text-sm text-primary">{currentMode.desc}</p>
           </div>
 
           {/* Form */}
-          <main role="main">
           <form onSubmit={handleSubmit} className="space-y-5 animate-fade-in-up" style={{ animationDelay: '100ms' }} noValidate>
             {/* Name field (signup only) */}
             {mode === 'signup' && (
@@ -548,8 +548,8 @@ export function LoginPage() {
                   className="rounded border-default text-accent-primary focus:ring-accent-primary/20 mt-0.5 flex-shrink-0"
                   aria-describedby="terms-desc"
                 />
-                <label htmlFor="terms" className="text-xs text-muted leading-relaxed cursor-pointer" id="terms-desc">
-                  J\'accepte les <span className="text-accent-primary text-muted hover:underline font-medium">conditions d\'utilisation</span> et la <span className="text-accent-primary text-muted hover:underline font-medium">politique de confidentialité</span>
+                <label htmlFor="terms" className="text-xs text-primary leading-relaxed cursor-pointer" id="terms-desc">
+                  J\'accepte les <span className="text-primary hover:underline font-medium">conditions d\'utilisation</span> et la <span className="text-primary hover:underline font-medium">politique de confidentialité</span>
                 </label>
               </div>
             )}
@@ -557,7 +557,7 @@ export function LoginPage() {
             {/* Login options */}
             {mode === 'login' && (
               <div className="flex items-center justify-between text-xs">
-                <label className="flex items-center gap-2 text-muted cursor-pointer" htmlFor="remember-me">
+                <label className="flex items-center gap-2 text-primary cursor-pointer" htmlFor="remember-me">
                   <input
                     id="remember-me"
                     type="checkbox"
@@ -568,7 +568,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
-                  className="text-accent-primary text-muted hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded p-2 min-h-[44px] min-w-[44px]"
+                  className="text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-accent-primary/20 rounded p-2 min-h-[44px] min-w-[44px]"
                 >
                   Mot de passe oublié ?
                 </button>
@@ -577,7 +577,7 @@ export function LoginPage() {
 
             {/* Password requirements hint (signup only) */}
             {mode === 'signup' && (
-              <div className="flex items-start gap-2 text-xs text-muted">
+              <div className="flex items-start gap-2 text-xs text-primary">
                 <AlertCircle size={14} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
                 <span>Le mot de passe doit contenir : 8+ caractères, majuscule, minuscule, chiffre.</span>
               </div>
@@ -591,7 +591,6 @@ export function LoginPage() {
               {mode === 'login' ? 'Se connecter' : mode === 'signup' ? 'Créer mon compte' : 'Envoyer le lien'} <ArrowRight size={18} />
             </PrimaryButton>
           </form>
-          </main>
 
           {/* Mode switcher */}
           <div className="mt-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
@@ -605,6 +604,7 @@ export function LoginPage() {
               <ModeLink text="Retour à la" linkText="connexion" onClick={() => switchMode('login')} />
             )}
           </div>
+          </main>
         </div>
       </div>
     </div>

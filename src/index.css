@@ -1,4 +1,5 @@
 /* 2. Design System (DOIT être avant @tailwind) */
+@import '@fontsource/inter';
 @import './styles/tokens.css';
 @import './styles/theme-editorial.css';
 @import './styles/theme-app.css';

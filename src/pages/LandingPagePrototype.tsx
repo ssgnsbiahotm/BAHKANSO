@@ -64,6 +64,7 @@ export default function LandingPagePrototype() {
                 <img
                   src={farm.logo_url}
                   alt=""
+                  loading="lazy"
                   className="h-10 w-auto transition-opacity duration-300"
                   aria-hidden="true"
                 />
@@ -139,7 +140,7 @@ export default function LandingPagePrototype() {
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            backgroundImage: 'url(/images/hero-projet.jpg)',
+            backgroundImage: 'url(/images/hero-projet.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center 30%',
             backgroundRepeat: 'no-repeat',
@@ -272,7 +273,7 @@ export default function LandingPagePrototype() {
                 }}
               >
                 <img
-                  src="/images/hero-projet.jpg"
+                  src="/images/hero-projet.webp"
                   alt="Vue de l'exploitation BAHKANSO — cultures et infrastructures"
                   className="w-full h-full object-cover"
                   style={{

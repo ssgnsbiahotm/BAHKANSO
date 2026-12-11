@@ -11,7 +11,7 @@ export function PageSkeleton() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-surface-hover " aria-busy="true" aria-label="Chargement de la page">
+    <div className="min-h-screen bg-surface-hover " role="status" aria-busy="true" aria-label="Chargement de la page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header skeleton */}
         <div className="flex items-center justify-between mb-8">
@@ -55,7 +55,7 @@ export function PageSkeleton() {
 
 export function SectionSkeleton({ columns = 3 }: { columns?: number }) {
   return (
-    <div className={`grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-${columns}`} aria-busy="true">
+    <div className={`grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-${columns}`} role="status" aria-busy="true">
       {Array.from({ length: columns }).map((_, i) => (
         <div key={i} className="p-6 animate-pulse bg-surface  border border-default  rounded-xl space-y-3">
           <div className="h-10 w-10 animate-pulse bg-surface-hover  rounded-lg" />
@@ -70,7 +70,7 @@ export function SectionSkeleton({ columns = 3 }: { columns?: number }) {
 
 export function TableSkeleton({ rows = 5, cols = 6 }: { rows?: number; cols?: number }) {
   return (
-    <div className="overflow-x-auto" aria-busy="true">
+    <div className="overflow-x-auto" role="status" aria-busy="true">
       <table className="w-full">
         <thead>
           <tr className="bg-surface-hover ">

@@ -35,6 +35,7 @@ export function Logo({ icon = 'Sprout', color = 'var(--text-primary)', bgColor =
       <img
         src={imageUrl}
         alt="Logo"
+        loading="lazy"
         className={`rounded-xl object-cover flex-shrink-0 ${className}`}
         style={{ width: size, height: size }}
         onError={() => setUseFallback(true)}

@@ -1154,6 +1154,7 @@ export function Configuration() {
                         <img
                           src={String(getEffectiveValue(getDraftPath('contenu', 'hero', 'heroImage')))}
                           alt={String(getEffectiveValue(getDraftPath('contenu', 'hero', 'heroAlt')) || 'Bandeau')}
+                          loading="lazy"
                           className="w-full h-full object-cover"
                         />
                       ) : (
@@ -1332,30 +1333,30 @@ export function Configuration() {
                     {previewBranding.faviconUrl && (
                       <div className="flex items-center justify-center gap-4">
                         <div className="w-12 h-12 rounded-sm flex items-center justify-center border-2 border-ivory-deep overflow-hidden flex-shrink-0">
-                          <img src={String(previewBranding.faviconUrl)} alt="Favicon" className="w-full h-full object-cover" />
+                          <img src={String(previewBranding.faviconUrl)} alt="Favicon" loading="lazy" className="w-full h-full object-cover" />
                         </div>
                         <div className="flex items-center gap-4 text-center">
                           <div>
                             <div className="w-4 h-4 rounded border border-ivory-deep mx-auto mb-1 overflow-hidden" style={{ backgroundColor: String(previewBranding.logoBgColor) }}>
-                              <img src={String(previewBranding.faviconUrl)} alt="16x16" className="w-full h-full object-cover" />
+                              <img src={String(previewBranding.faviconUrl)} alt="16x16" loading="lazy" className="w-full h-full object-cover" />
                             </div>
                             <p className="text-xs text-ink-dim">16×16 (tab)</p>
                           </div>
                           <div>
                             <div className="w-6 h-6 rounded border border-ivory-deep mx-auto mb-1 overflow-hidden" style={{ backgroundColor: String(previewBranding.logoBgColor) }}>
-                              <img src={String(previewBranding.faviconUrl)} alt="32x32" className="w-full h-full object-cover" />
+                              <img src={String(previewBranding.faviconUrl)} alt="32x32" loading="lazy" className="w-full h-full object-cover" />
                             </div>
                             <p className="text-xs text-ink-dim">32×32 (tab HD)</p>
                           </div>
                           <div>
                             <div className="w-8 h-8 rounded border border-ivory-deep mx-auto mb-1 overflow-hidden" style={{ backgroundColor: String(previewBranding.logoBgColor) }}>
-                              <img src={String(previewBranding.faviconUrl)} alt="48x48" className="w-full h-full object-cover" />
+                              <img src={String(previewBranding.faviconUrl)} alt="48x48" loading="lazy" className="w-full h-full object-cover" />
                             </div>
                             <p className="text-xs text-ink-dim">48×48 (touch icon)</p>
                           </div>
                           <div>
                             <div className="w-10 h-10 rounded border border-ivory-deep mx-auto mb-1 overflow-hidden" style={{ backgroundColor: String(previewBranding.logoBgColor) }}>
-                              <img src={String(previewBranding.faviconUrl)} alt="180x180" className="w-full h-full object-cover" />
+                              <img src={String(previewBranding.faviconUrl)} alt="180x180" loading="lazy" className="w-full h-full object-cover" />
                             </div>
                             <p className="text-xs text-ink-dim">180×180 (apple-touch-icon)</p>
                           </div>

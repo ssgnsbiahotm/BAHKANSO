@@ -18,6 +18,8 @@
     "test:all": "npm run test:unit && npm run test:integration"
   },
   "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/inter": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",

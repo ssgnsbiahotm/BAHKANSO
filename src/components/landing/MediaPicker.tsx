@@ -55,6 +55,7 @@ export function MediaPicker({ value, onChange, isAuthorized }: MediaPickerProps)
             <img
               src={m.url}
               alt={m.name}
+              loading="lazy"
               className="w-16 h-16 object-cover rounded-sm border border-default"
             />
             <button
@@ -123,6 +124,7 @@ export function MediaPicker({ value, onChange, isAuthorized }: MediaPickerProps)
                     <img
                       src={m.url}
                       alt={m.name}
+                      loading="lazy"
                       className="w-full h-24 object-cover rounded-sm border-2 transition-all"
                       style={{
                         borderColor: sel ? 'var(--color-accent-primary)' : 'var(--color-border-default)',

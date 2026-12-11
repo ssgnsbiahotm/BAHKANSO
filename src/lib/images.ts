@@ -4,9 +4,9 @@
 
 export const IMAGES = {
   // Image principale du bandeau d'accueil (hero).
-  // Fichier attendu : public/images/hero-projet.jpg
+  // Fichier attendu : public/images/hero-projet.webp (fallback .jpg conservé).
   // Si le fichier est manquant, un fallback propre est affiché.
-  hero: '/images/hero-projet.jpg',
+  hero: '/images/hero-projet.webp',
 
   // Logo de l'exploitation (utilisé si farm.logo_url est indisponible).
   logo: '/images/logo-bahkanso.svg',

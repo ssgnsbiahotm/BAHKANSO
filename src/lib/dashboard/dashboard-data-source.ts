@@ -152,7 +152,7 @@ export class ClientDataSource implements DashboardDataSource {
 
     const { data, error } = await supabase
       .from('event_journal')
-      .select('*')
+      .select('id, farm_id, occurred_at, recorded_at, event_type, entity_type, entity_id, actor_id, amount, quantity, unit, currency, source_module, context, reverses_event_id, created_at')
       .in('farm_id', farmIds)
       .order('occurred_at', { ascending: false })
       .limit(limit);

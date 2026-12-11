@@ -76,6 +76,28 @@ export default defineConfig(({ command, mode }) => {
               },
             },
           },
+          {
+            urlPattern: /^https:\/\/[^.]+\.supabase\.co\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'supabase-api',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24, // 24 h
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/[^.]+\.supabase\.co\/storage\/v1\/object\/public\/app-assets\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'app-assets-images',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 j
+              },
+            },
+          },
         ],
       },
     }),
@@ -91,7 +113,13 @@ export default defineConfig(({ command, mode }) => {
   },
   build: {
     rolldownOptions: {
-      output: {},
+      output: {
+        manualChunks: (id) => {
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        },
+      },
     },
     chunkSizeWarningLimit: 500,
     cssCodeSplit: true,
