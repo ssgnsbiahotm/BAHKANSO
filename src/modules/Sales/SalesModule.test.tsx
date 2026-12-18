@@ -68,6 +68,8 @@ const salesEqSpy = vi.fn();
 const saleItemsDeleteSpy = vi.fn();
 const saleItemsDeleteEqSpy = vi.fn();
 const saleItemsInsertSpy = vi.fn();
+const financialLinksDeleteSpy = vi.fn();
+const financialLinksDeleteEqSpy = vi.fn();
 
 const sale = {
   id: 'sale-1',
@@ -92,6 +94,7 @@ function salesChain(eqResult: { error: any } = { error: null }) {
     eq: salesEqSpy.mockResolvedValue(eqResult),
     single: vi.fn().mockResolvedValue({ data: null, error: null }),
   };
+  chain.delete = salesEqSpy.mockReturnValue(chain);
   chain.update = salesUpdateSpy.mockReturnValue(chain);
   return chain;
 }
@@ -108,10 +111,18 @@ function saleItemsChain(deleteEqResult: { error: any } = { error: null }) {
   return chain;
 }
 
+function financialLinksChain() {
+  const chain: any = {};
+  chain.delete = financialLinksDeleteSpy.mockReturnValue(chain);
+  chain.eq = financialLinksDeleteEqSpy.mockReturnValue(chain);
+  return chain;
+}
+
 function setupSupabase({ saleItemsDeleteError }: { saleItemsDeleteError?: any } = {}) {
   mockFrom.mockImplementation(((table: string) => {
     if (table === 'sales') return salesChain({ error: null });
     if (table === 'sale_items') return saleItemsChain({ error: saleItemsDeleteError });
+    if (table === 'financial_links') return financialLinksChain();
     return salesChain({ error: null });
   }) as any);
 }
@@ -164,6 +175,8 @@ beforeEach(() => {
   saleItemsDeleteSpy.mockClear();
   saleItemsDeleteEqSpy.mockClear();
   saleItemsInsertSpy.mockClear();
+  financialLinksDeleteSpy.mockClear();
+  financialLinksDeleteEqSpy.mockClear();
   mockFrom.mockClear();
 });
 
@@ -172,13 +185,13 @@ afterEach(() => {
 });
 
 describe('SalesModule — régression (Éditer la vente)', () => {
-  it('le bouton Modifier (face avant) ouvre la modale et pré-remplit la vente + les articles', () => {
+  it('le bouton Modifier (face avant) ouvre la modale et pré-remplit la vente + les articles', async () => {
     renderSales();
 
     const modifier = screen.getByRole('button', { name: /Modifier/ });
     fireEvent.click(modifier);
 
-    expect(screen.getByText('Éditer la vente')).toBeInTheDocument();
+    expect(await screen.findByText('Éditer la vente')).toBeInTheDocument();
 
     expect((screen.getByLabelText(/Site/) as HTMLInputElement).value).toBe('Site A');
     expect((screen.getByLabelText(/Client/) as HTMLInputElement).value).toBe('Client Test');
@@ -195,7 +208,7 @@ describe('SalesModule — régression (Éditer la vente)', () => {
 
     const modifier = screen.getByRole('button', { name: /Modifier/ });
     fireEvent.click(modifier);
-    expect(screen.getByText('Éditer la vente')).toBeInTheDocument();
+    expect(await screen.findByText('Éditer la vente')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Enregistrer/ }));
 
@@ -222,7 +235,7 @@ describe('SalesModule — régression (Éditer la vente)', () => {
     expect(toastMock.show.mock.calls.some(([msg]) => String(msg).includes('Erreur:'))).toBe(true);
 
     // La fenêtre reste ouverte après l erreur.
-    expect(screen.getByText('Éditer la vente')).toBeInTheDocument();
+    expect(await screen.findByText('Éditer la vente')).toBeInTheDocument();
   });
 
   it('modification réussie : anciens articles supprimés, nouveaux insérés, audit et toast de succès', async () => {
@@ -230,7 +243,7 @@ describe('SalesModule — régression (Éditer la vente)', () => {
 
     const modifier = screen.getByRole('button', { name: /Modifier/ });
     fireEvent.click(modifier);
-    expect(screen.getByText('Éditer la vente')).toBeInTheDocument();
+    expect(await screen.findByText('Éditer la vente')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Enregistrer/ }));
 
@@ -243,6 +256,11 @@ describe('SalesModule — régression (Éditer la vente)', () => {
     // Suppression des anciens articles sur le sale_id attendu.
     expect(saleItemsDeleteSpy).toHaveBeenCalled();
     expect(saleItemsDeleteEqSpy).toHaveBeenCalledWith('sale_id', sale.id);
+
+    // Delete des anciens liens financiers de la vente.
+    expect(financialLinksDeleteSpy).toHaveBeenCalled();
+    expect(financialLinksDeleteEqSpy).toHaveBeenCalledWith('transaction_type', 'sale');
+    expect(financialLinksDeleteEqSpy).toHaveBeenCalledWith('transaction_id', sale.id);
 
     // Insertion des nouveaux articles avec leurs données.
     expect(saleItemsInsertSpy).toHaveBeenCalled();

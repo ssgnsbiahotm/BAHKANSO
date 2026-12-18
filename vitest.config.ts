@@ -10,21 +10,20 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}', 'tests/integration/*.test.{mjs,js,ts}'],
     globals: true,
     fileParallelism: true,
-    poolOptions: {
-      forks: {
-        minForks: 1,
-        maxForks: 1,
-        // Un seul worker évite la surcharge mémoire de plusieurs processus
-        // concurrents. Le tas est relevé à 4 Go pour absorber l'accumulation
-        // d'état de module d'un worker qui exécute les fichiers à la suite.
-        execArgv: ['--max-old-space-size=4096'],
-      },
+    pool: 'vmThreads',
+    forks: {
+      minForks: 1,
+      maxForks: 1,
+      // Un seul worker évite la surcharge mémoire de plusieurs processus
+      // concurrents. Le tas est relevé à 4 Go pour absorber l'accumulation
+      // d'état de module d'un worker qui exécute les fichiers à la suite.
+      execArgv: ['--max-old-space-size=4096'],
     },
     testTimeout: 30000,
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 });
