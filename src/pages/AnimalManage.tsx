@@ -217,7 +217,7 @@ export function AnimalManage() {
   const openCreate = async () => {
     setEditAnimal(null);
     const year = new Date().getFullYear();
-    let previewId = '';
+    let previewId: string;
     try {
       previewId = await generateEntityIdentifier(`ANI-${year}`, 'animals', 'identifier', supabase, 4);
     } catch {

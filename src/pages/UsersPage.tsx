@@ -124,8 +124,8 @@ export function UsersPage() {
       }
 
       type SignUpData = { user: { id: string; email_confirmed_at: string | null } | null } | null;
-      let data: SignUpData = null;
-      let signUpError: { message: string } | null = null;
+      let data: SignUpData | null;
+      let signUpError: { message: string } | null;
       try {
         const result = await supabase.auth.signUp({
           email: form.email,
@@ -135,7 +135,6 @@ export function UsersPage() {
         data = result.data as SignUpData;
         signUpError = result.error as { message: string };
       } catch (err) {
-        signUpError = err as { message: string };
         toast.show('Erreur lors de la création du compte', 'error');
         setSaving(false);
         return;

@@ -209,7 +209,7 @@ export const ExpensesTab = ({ expensesData }: ExpensesTabProps) => {
           payment_reference: values.payment_reference,
           date: values.date,
         };
-        let createdId: string | null = editingExpense?.id ?? null;
+        let createdId: string | null;
 
         if (editingExpense) {
           const { error: updateError } = await supabase

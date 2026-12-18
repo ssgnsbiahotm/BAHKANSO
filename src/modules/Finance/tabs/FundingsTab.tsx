@@ -299,7 +299,7 @@ export const FundingsTab = ({ fundingsData }: FundingsTabProps) => {
           reference: finalReference,
         };
 
-        let createdId: string | null = null;
+        let createdId: string | null;
 
         if (editingFunding) {
           const { error: updateError } = await supabase
