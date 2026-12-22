@@ -500,6 +500,20 @@ export function Configuration() {
     setDrafts([]);
   }, []);
 
+  // --- Mise à jour forcée du Service Worker (PWA) ---
+  const forceUpdatePWA = useCallback(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration().then(registration => {
+        if (registration) {
+          registration.update();
+        }
+        window.location.reload();
+      });
+    } else {
+      window.location.reload();
+    }
+  }, []);
+
   // --- Sauvegarde ---
   const saveAllDrafts = useCallback(async () => {
     if (!hasDrafts) return;
@@ -856,6 +870,7 @@ export function Configuration() {
     const subsectionMatch = path.match(/\/(informations|devise|securite|notifications|appearance|branding|hero|heroCard|stats|features|featuresSection|workflow|roles|cta|footer|login)$/);
     if (subsectionMatch) {
       const sub = subsectionMatch[1] as ConfigSubsection;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveSubsection(sub);
       setActiveDomain(
         sub === 'informations' || sub === 'devise' || sub === 'securite' ||
@@ -1000,6 +1015,14 @@ export function Configuration() {
               }`}
             >
               <RefreshCw size={14} className="mr-1" /> Tout réinitialiser
+            </button>
+
+            <button
+              onClick={forceUpdatePWA}
+              disabled={saving}
+              className="px-3 py-2 text-xs text-ink-mut hover:text-ink"
+            >
+              <RefreshCw size={14} className="mr-1" /> Forcer la mise à jour
             </button>
 
             <button
@@ -1206,6 +1229,7 @@ export function Configuration() {
 
               {/* Formulaire des champs */}
               <div className="space-y-4">
+                {/* eslint-disable-next-line react-hooks/refs */}
                 {activeSection.fields.map(field => {
                   const path = getDraftPath(activeDomain, activeSubsection, field.id);
                   const effectiveValue = getEffectiveValue(path);

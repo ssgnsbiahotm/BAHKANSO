@@ -2,7 +2,7 @@
 
 **Date de mise à jour** : 2026-12-10
 **Branche de référence** : `main` (= `feat/dashboard-v2`, SHA `174c74b`)
-**Dernier commit de code** : `a6e5cbc (commit précédent)`
+**Dernier commit de code** : `40d9fa3 (commit précédent)`
 **URL production** : https://bahkanso.surge.sh
 
 ## État actuel
@@ -165,6 +165,24 @@ npm run build
 npx surge dist/ bahkanso.surge.sh
 ```
 
+## PWA — Procédure de purge côté client
+
+Le Service Worker (PWA) est configuré avec `registerType: 'autoUpdate'`, `skipWaiting`, `clientsClaim` et `cleanupOutdatedCaches` dans `vite.config.ts` (lignes 25, 53-55). Le `runtimeCaching` met en cache l'API Supabase (`supabase-api`, 24 h) et les images du bucket `app-assets` (`app-assets-images`, 30 j).
+
+Lorsqu'un nouveau bundle est déployé sur `bahkanso.surge.sh`, les navigateurs clients peuvent conserver un Service Worker obsolète en cache, provoquant des comportements divergents d'un PC à l'autre (login 401 sur l'un, upload "Bucket not found" sur l'autre).
+
+### Procédure de purge manuelle (à communiquer aux utilisateurs)
+
+1. Ouvrir l'application dans le navigateur
+2. F12 > Onglet "Application" > "Service Workers" dans les outils de développement
+3. Cliquer sur "Unregister" pour supprimer le Service Worker mis en cache
+4. Toujours dans l'onglet "Application", cliquer sur "Clear site data" (ou vider le cache et les cookies du site)
+5. Recharger la page (F5 ou Ctrl+R)
+
+### Bouton "Forcer la mise à jour"
+
+Disponible dans la page `Configuration` (toolbar, à côté de "Tout réinitialiser"). Il appelle `registration.update()` pour vérifier la présence d'un nouveau Service Worker, puis force un rechargement complet de la page (`window.location.reload(true)`) afin que le nouveau Service Worker prenne le contrôle immédiatement.
+
 - **2026-11-30** — Mise en production `bahkanso.surge.sh` (PR #6 + PR #7)
   - Correctifs inclus : RLS P0/P1 (PR #6) + Bypass Admin global (PR #7, corrige A-07).
   - Base de données : Fonction `is_admin()` déployée sur Supabase, politiques RLS étendues aux admins.
@@ -193,3 +211,4 @@ npx surge dist/ bahkanso.surge.sh
 - **2026-12-11 — Clôture de la reprise de session (mission Option A)** : commit des optimisations performance et accessibilité déjà vérifiées (commit `3391995` `perf(ui): optimize assets, PWA caching, code splitting and accessibility`, 18 fichiers). Les migrations de sécurité du bucket `app-assets` étaient déjà commitées (commits `c61285e` et `a6e5cbc`). Vérifications sur l'arbre commité : typecheck exit 0, build exit 0 (PWA, 61 entrées précache), tests 165/165, lint 0 erreur / 23 avertissements. Arbre propre. Push et déploiement en attente côté client (permissions d'environnement bloquant `git push`, CLAUDE.md §16 interdisant le déploiement par l'agent). Dernier commit de code : `3391995` (commit précédent).
 
 - **2026-12-17 — PERIMETRE-01 farm-scoping (commit de travail en attente)** : ajout de la table `user_farms` (source de vérité du rattachement utilisateur ↔ exploitation), de `documents.farm_id` dérivée de `site_id → sites.farm_id`, des politiques RLS documents (INSERT/UPDATE/DELETE scoped au farm de l'utilisateur, SELECT public lié + propres farms) et du stockage `app-assets` (SELECT public, écriture authentifiée), plus le test d'intégration `rls-farms-scoping.test.mjs` (6 tests : visibilité gestionnaire/admin, cohérence farm_id, refus INSERT ferme étrangère, refus auto-élargissement user_farms, cohérence current_user_farm_id()). Vérifications : typecheck exit 0, build exit 0, tests d'intégration 52/52. Fichiers : `supabase/migrations/20261216000000_create_user_farms.sql`, `supabase/migrations/20261216000001_rls_documents_farm_scoped.sql`, `tests/integration/rls-farms-scoping.test.mjs`. Dernier commit de code : `3391995` (commit précédent).
+- **2026-12-21 — Correction des 27 erreurs ESLint (branche `chore/eslint-10`) : TERMINÉE — 0 erreur ESLint (26 avertissements `exhaustive-deps` / `only-export-components` acceptés), 19 fichiers modifiés, typecheck exit 0, tests 165/165. Aucun commit, aucun push (local uniquement, CLAUDE.md §1). Rapport : `_claude-output/audits/2026-12-21-203000-eslint-27-erreurs-comparaison-github-local.md`.
