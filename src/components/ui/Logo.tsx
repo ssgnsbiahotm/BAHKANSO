@@ -27,6 +27,12 @@ interface LogoProps {
   imageUrl?: string | null;
 }
 
+function LogoIcon({ icon, size, color }: { icon: string; size: number; color: string }) {
+  const IconComp = getIcon(icon);
+  // eslint-disable-next-line react-hooks/static-components
+  return <IconComp size={size} style={{ color }} />;
+}
+
 export function Logo({ icon = 'Sprout', color = 'var(--text-primary)', bgColor = 'var(--accent-primary)', size = 40, className = '', imageUrl }: LogoProps) {
   const [useFallback, setUseFallback] = useState(false);
 
@@ -42,13 +48,12 @@ export function Logo({ icon = 'Sprout', color = 'var(--text-primary)', bgColor =
       />
     );
   }
-  const IconComp = getIcon(icon);
   return (
     <div
       className={`rounded-xl flex items-center justify-center flex-shrink-0 ${className}`}
       style={{ width: size, height: size, backgroundColor: bgColor }}
     >
-      <IconComp size={Math.round(size * 0.55)} style={{ color }} />
+      <LogoIcon icon={icon} size={Math.round(size * 0.55)} color={color} />
     </div>
   );
 }

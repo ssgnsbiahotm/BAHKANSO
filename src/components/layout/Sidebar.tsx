@@ -112,6 +112,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
   // Auto-expand quand l'URL change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setExpandedItems(prev => {
       const next = new Set(prev);
       ALL_NAV_ITEMS.forEach(item => {

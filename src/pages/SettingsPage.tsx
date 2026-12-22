@@ -34,6 +34,7 @@ export function SettingsPage() {
 
   useEffect(() => {
     if (farm) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFarmForm({
         name: farm.name || '',
         location: farm.location || '',

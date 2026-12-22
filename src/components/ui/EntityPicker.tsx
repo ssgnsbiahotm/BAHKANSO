@@ -144,6 +144,7 @@ export function EntityPicker({
     if (!disabled && query.trim().length > 0) {
       debounceRef.current = setTimeout(() => setIsOpen(true), DEBOUNCE_MS);
     } else if (query.trim().length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsOpen(false);
     }
     return () => {

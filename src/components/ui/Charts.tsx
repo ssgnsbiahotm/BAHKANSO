@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 interface ChartData {
   label: string;
   value: number;
@@ -133,30 +135,32 @@ export function DonutChart({ data, size = 180, formatValue }: DonutChartProps) {
   const radius = size / 2 - 10;
   const strokeWidth = 24;
   const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+
+  const segments = useMemo(() => {
+    return data.map((d, i) => {
+      const pct = d.value / total;
+      const dash = pct * circumference;
+      const segmentOffset = data.slice(0, i).reduce((sum, d2) => sum + (d2.value / total) * circumference, 0);
+      return (
+        <circle
+          key={i}
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={d.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]}
+          strokeWidth={strokeWidth}
+          strokeDasharray={`${dash} ${circumference - dash}`}
+          strokeDashoffset={-segmentOffset}
+        />
+      );
+    });
+  }, [data, total, radius, circumference, strokeWidth]);
 
   return (
     <div className="flex items-center gap-6">
       <svg width={size} height={size} className="-rotate-90">
-        {data.map((d, i) => {
-          const pct = d.value / total;
-          const dash = pct * circumference;
-          const segment = (
-            <circle
-              key={i}
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke={d.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]}
-              strokeWidth={strokeWidth}
-              strokeDasharray={`${dash} ${circumference - dash}`}
-              strokeDashoffset={-offset}
-            />
-          );
-          offset += dash;
-          return segment;
-        })}
+        {segments}
         <text
           x={size / 2}
           y={size / 2}

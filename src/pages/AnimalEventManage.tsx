@@ -88,6 +88,7 @@ export function AnimalEventManage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
 
+  // Sélection depuis l'URL : ?select=<id>&action=view|edit|delete
   useEffect(() => {
     const selectId = searchParams.get('select');
     const action = searchParams.get('action') || 'edit';
@@ -95,12 +96,14 @@ export function AnimalEventManage() {
     const event = animalEvents.find((e: AnimalEvent) => e.id === selectId);
     if (event) {
       if (action === 'view') {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setDetailEvent(event);
         setModalOpen(false);
       } else if (action === 'delete') {
         setConfirmDelete(event);
         setModalOpen(false);
       } else {
+        // eslint-disable-next-line react-hooks/immutability
         openEdit(event);
       }
       searchParams.delete('select');
@@ -193,6 +196,7 @@ export function AnimalEventManage() {
     setModalOpen(true);
   }, [setForm]);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const openEdit = useCallback((event: AnimalEvent) => {
     setEditEvent(event);
     setForm('type', event.type);

@@ -134,7 +134,7 @@ export function UsersPage() {
         });
         data = result.data as SignUpData;
         signUpError = result.error as { message: string };
-      } catch (err) {
+      } catch {
         toast.show('Erreur lors de la création du compte', 'error');
         setSaving(false);
         return;

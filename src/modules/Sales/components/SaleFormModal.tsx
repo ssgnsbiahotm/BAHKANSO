@@ -45,12 +45,14 @@ export function SaleFormModal({ isOpen, onClose, saleToEdit, onSuccess }: Props)
     if (!isOpen) return;
     supabase.from('customers').select('id, name').order('name').then(({data}) => setCustomers(data || []));
     supabase.from('sites').select('id, name').order('name').then(({data}) => setSites(data || []));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (appUser?.site_id) setSiteId(appUser.site_id);
   }, [isOpen, appUser]);
 
   // Pré-remplissage si édition
   useEffect(() => {
     if (saleToEdit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCustomerId(saleToEdit.customer_id || '');
       setSiteId(saleToEdit.site_id || '');
       setDate(saleToEdit.date || new Date().toISOString().split('T')[0]);

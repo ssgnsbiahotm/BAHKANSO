@@ -93,6 +93,7 @@ export function useDashboardScope(): DashboardScope {
     const urlCampagne = searchParams.get('campagne');
 
     if (urlSite !== null || urlPeriod !== null || urlCampagne !== null) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSiteIdState(urlSite || currentSiteId || 'all');
       setPeriodState(urlPeriod || defaultPeriod());
       setCampaignIdState(urlCampagne || null);

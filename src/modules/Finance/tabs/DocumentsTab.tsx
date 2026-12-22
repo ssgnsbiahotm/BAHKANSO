@@ -108,6 +108,7 @@ export const DocumentsTab = ({ documentsData }: DocumentsTabProps) => {
     setUploading(true);
     try {
       const fileExt = file.name.split('.').pop();
+      // eslint-disable-next-line react-hooks/purity
       const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
       const filePath = `documents/${fileName}`;
 

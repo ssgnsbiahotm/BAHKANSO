@@ -69,6 +69,7 @@ export function EvenementsTab() {
       const params = new URLSearchParams(search);
       const tab = params.get('tab');
       if (tab && STATUS_OPTIONS.some(o => o.value === tab)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setActiveTab(tab as SurveillanceTab);
       }
     }

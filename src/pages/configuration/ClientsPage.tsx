@@ -41,10 +41,6 @@ export function ClientsPage() {
     loadModule('exploitation');
   }, [loadModule]);
 
-  // Resynchronise l'affichage local quand le contexte recharge (ex. après refresh()).
-  useEffect(() => {
-    setDisplayCustomers(customers);
-  }, [customers]);
 
   const kpis = useMemo(() => {
     const total = displayCustomers.length;

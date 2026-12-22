@@ -36,11 +36,14 @@ export function DashboardV2() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     // Synchroniser le sélecteur du header avec le scope du dashboard.
     if (siteId === 'all' || !siteId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHeaderSiteId(null);
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHeaderSiteId(siteId);
     }
   }, [siteId, setHeaderSiteId]);

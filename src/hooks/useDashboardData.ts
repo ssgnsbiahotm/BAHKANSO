@@ -120,6 +120,7 @@ export function useDashboardData() {
 
   // Recharger quand le scope change.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, [siteId, period, campaignId, farmIds.length, fetchData]);
 

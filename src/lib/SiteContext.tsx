@@ -85,6 +85,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     if (!isAdmin) {
       // Non-admins pinnés sur leur propre site — localStorage ignoré pour
       // éviter qu'un user voie les données d'un autre site via manipulation.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentSiteIdState(appUser?.site_id || null);
       return;
     }

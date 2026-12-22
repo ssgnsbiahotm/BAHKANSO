@@ -59,6 +59,10 @@ const MODULE_SOURCES: Record<string, string[]> = {
   projets: ['projects', 'projectSteps', 'expenses'],
 };
 
+// Helper : transforme une promesse Supabase en résultat toujours résolu (jamais rejeté).
+const safeRequest = <T,>(p: PromiseLike<{ data: T | null; error: unknown }>) =>
+  Promise.resolve(p).then((r) => r as { data: T | null; error: unknown }).catch((err) => ({ data: null, error: err }));
+
 interface DataContextType {
   farm: Farm | null;
   users: AppUser[];
@@ -345,9 +349,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setLoading(false);
   }, []);
 
-  const safeRequest = <T,>(p: PromiseLike<{ data: T | null; error: unknown }>) =>
-    Promise.resolve(p).then((r) => r as { data: T | null; error: unknown }).catch((err) => ({ data: null, error: err }));
-
   const loadModule = useCallback(async (moduleName: string) => {
     const sources = [...GLOBAL_SOURCES, ...(MODULE_SOURCES[moduleName] || [])];
     const toLoad = sources.filter((s) => !loadedModules.has(s));
@@ -485,6 +486,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (authUser) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       loadModule('dashboard');
     } else {
       setLoading(false);

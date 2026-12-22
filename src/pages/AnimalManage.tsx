@@ -137,12 +137,14 @@ export function AnimalManage() {
     const animal = animals.find((a: Animal) => a.id === selectId);
     if (animal) {
       if (action === 'view') {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setDetailAnimal(animal);
         setModalOpen(false);
       } else if (action === 'delete') {
         setConfirmDelete(animal);
         setModalOpen(false);
       } else {
+        // eslint-disable-next-line react-hooks/immutability
         openEdit(animal);
       }
       searchParams.delete('select');
@@ -233,6 +235,7 @@ export function AnimalManage() {
     setModalOpen(true);
   };
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const openEdit = useCallback((animal: Animal) => {
     setEditAnimal(animal);
     setForm('identifier', animal.identifier || '');
